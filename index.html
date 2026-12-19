@@ -81,7 +81,6 @@
   <div id="viewLedger">
     <header class="pt-4 pb-2 px-4 sticky top-0 z-20" style="background: linear-gradient(180deg, rgba(213,227,245,0.96) 0%, rgba(232,240,250,0.88) 42%, rgba(250,245,240,0) 68%);">
       <div class="max-w-md mx-auto">
-        <!-- 標題列與功能按鈕 -->
         <div class="flex items-center justify-between mb-2.5">
           <div class="flex items-center gap-2.5">
             <div id="headerLogo" class="w-11 h-11 rounded-2xl bg-[#FFFDFB] flex items-center justify-center border-[1.5px] border-[#E2D5CE] shadow-2xs p-1"></div>
@@ -104,7 +103,6 @@
           </div>
         </div>
 
-        <!-- 多帳本切換列 -->
         <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-2.5">
           <div id="ledgerTabs" class="flex items-center gap-1.5"></div>
           <button onclick="createLedger()" class="shrink-0 bg-[#FFFDFB]/90 hover:bg-white text-[#8C766E] text-xs font-bold px-3 py-1.5 rounded-full border border-dashed border-[#B09C94] transition active:scale-95">
@@ -112,7 +110,6 @@
           </button>
         </div>
 
-        <!-- 目前帳本收支總覽卡片 -->
         <div class="kawaii-card rounded-3xl p-4">
           <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-dashed border-[#E2D5CE]">
             <div class="flex items-center gap-1.5">
@@ -144,7 +141,6 @@
       </div>
     </header>
 
-    <!-- 每日收支卡片列表 -->
     <main class="max-w-md mx-auto px-4 space-y-4 mt-2" id="dailyCardsContainer"></main>
   </div>
 
@@ -259,7 +255,7 @@
         <span id="navIconWallet" class="w-6 h-6 mb-0.5"></span>
         <span class="text-[11px]">錢包</span>
       </button>
-       <button onclick="switchMainTab('chart')" id="navTabChart" class="flex flex-col items-center justify-center py-1 text-[#B09C94] font-bold">
+      <button onclick="switchMainTab('chart')" id="navTabChart" class="flex flex-col items-center justify-center py-1 text-[#B09C94] font-bold">
         <span id="navIconChart" class="w-6 h-6 mb-0.5"></span>
         <span class="text-[11px]">圖表分析</span>
       </button>
@@ -268,116 +264,131 @@
 
   <!-- ==================== 彈窗 1：新增 / 編輯收支 ==================== -->
   <div id="entryModal" class="fixed inset-0 bg-[#7A655E]/35 backdrop-blur-xs hidden items-end sm:items-center justify-center z-50">
-  <div class="bg-[#FFFDFB] w-full max-w-md rounded-t-3xl sm:rounded-3xl border-[1.5px] border-[#E2D5CE] shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+    <div class="bg-[#FFFDFB] w-full max-w-md rounded-t-3xl sm:rounded-3xl border-[1.5px] border-[#E2D5CE] shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
 
-    <!-- 1. 頂部列：關閉 / 支出·收入·轉帳 / 儲存 -->
-    <div class="flex items-center justify-between px-4 py-2.5 bg-[#EBF0F7]/70 border-b border-[#E2D5CE]">
-      <button type="button" onclick="closeEntryModal()" class="w-8 h-8 rounded-full bg-white/80 text-[#7A655E] font-bold text-sm">✕</button>
+      <!-- 1. 頂部列 -->
+      <div class="flex items-center justify-between px-4 py-2.5 bg-[#EBF0F7]/70 border-b border-[#E2D5CE]">
+        <button type="button" onclick="closeEntryModal()" class="w-8 h-8 rounded-full bg-white/80 text-[#7A655E] font-bold text-sm">✕</button>
 
-      <div class="inline-flex bg-white/90 p-0.5 rounded-full border border-[#D4DFED]">
-        <button type="button" id="btnTypeExpense" onclick="setEntryType('expense')" class="px-3.5 py-1 rounded-full text-xs font-bold transition">支出</button>
-        <button type="button" id="btnTypeIncome" onclick="setEntryType('income')" class="px-3.5 py-1 rounded-full text-xs font-bold transition">收入</button>
-        <button type="button" id="btnTypeTransfer" onclick="setEntryType('transfer')" class="px-3.5 py-1 rounded-full text-xs font-bold transition">轉帳</button>
+        <div class="inline-flex bg-white/90 p-0.5 rounded-full border border-[#D4DFED]">
+          <button type="button" id="btnTypeExpense" onclick="setEntryType('expense')" class="px-3.5 py-1 rounded-full text-xs font-bold transition">支出</button>
+          <button type="button" id="btnTypeIncome" onclick="setEntryType('income')" class="px-3.5 py-1 rounded-full text-xs font-bold transition">收入</button>
+          <button type="button" id="btnTypeTransfer" onclick="setEntryType('transfer')" class="px-3.5 py-1 rounded-full text-xs font-bold transition">轉帳</button>
+        </div>
+
+        <button type="button" onclick="submitEntryFromToolbar()" class="w-8 h-8 rounded-full bg-[#7E8FA6] text-white font-bold text-sm">✓</button>
       </div>
 
-      <button type="button" onclick="submitEntryFromToolbar()" class="w-8 h-8 rounded-full bg-[#7E8FA6] text-white font-bold text-sm">✓</button>
-    </div>
+      <!-- 2. 中段 -->
+      <div class="p-3 overflow-y-auto flex-1 space-y-2.5">
+        <div class="flex items-center justify-between gap-2 bg-[#FAF5F0] px-3 py-1.5 rounded-2xl border border-[#E2D5CE]">
+          <span id="modalTitle" class="text-[11px] font-bold text-[#9A857D] shrink-0">帳本</span>
+          <select id="entryLedgerId" class="bg-white text-xs font-bold text-[#7A655E] px-2.5 py-1 rounded-xl border border-[#E2D5CE] flex-1"></select>
+          <button type="button" id="btnDeleteEntryInModal" onclick="deleteEntryFromModal()" class="hidden text-[11px] font-bold text-[#C97B8E] px-2 py-1 rounded-lg bg-[#F9EAEF]">刪除</button>
+        </div>
 
-    <!-- 2. 中段：帳本防呆條 + 類別網格（或轉帳帳戶對） -->
-    <div class="p-3 overflow-y-auto flex-1 space-y-2.5">
-      <div class="flex items-center justify-between gap-2 bg-[#FAF5F0] px-3 py-1.5 rounded-2xl border border-[#E2D5CE]">
-        <span class="text-[11px] font-bold text-[#9A857D] shrink-0">帳本</span>
-        <select id="entryLedgerId" class="bg-white text-xs font-bold text-[#7A655E] px-2.5 py-1 rounded-xl border border-[#E2D5CE] flex-1"></select>
-      </div>
+        <!-- 一般收支：類別網格 -->
+        <div id="categorySection">
+          <div id="categoryChips" class="grid grid-cols-4 gap-1.5"></div>
+        </div>
 
-      <!-- 一般收支：大格類別 -->
-      <div id="categorySection">
-        <div id="categoryChips" class="grid grid-cols-4 gap-1.5"></div>
-      </div>
-
-      <!-- 轉帳模式：轉出 -> 轉入 -->
-      <div id="transferSection" class="hidden space-y-2 bg-[#FAF5F0] p-3 rounded-2xl border border-[#E2D5CE]">
-        <div class="grid grid-cols-2 gap-2">
-          <div>
-            <label class="block text-[11px] font-bold text-[#B37E8B] mb-1">轉出帳戶（扣款）</label>
-            <select id="transferFromId" class="kawaii-input w-full text-xs font-bold px-2.5 py-2 rounded-xl"></select>
+        <!-- 轉帳模式 -->
+        <div id="transferSection" class="hidden space-y-2 bg-[#FAF5F0] p-3 rounded-2xl border border-[#E2D5CE]">
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] font-bold text-[#B37E8B] mb-1">轉出帳戶（扣款）</label>
+              <select id="transferFromId" class="kawaii-input w-full text-xs font-bold px-2.5 py-2 rounded-xl"></select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-[#7D9468] mb-1">轉入帳戶（入帳）</label>
+              <select id="transferToId" class="kawaii-input w-full text-xs font-bold px-2.5 py-2 rounded-xl"></select>
+            </div>
           </div>
-          <div>
-            <label class="block text-[11px] font-bold text-[#7D9468] mb-1">轉入帳戶（入帳）</label>
-            <select id="transferToId" class="kawaii-input w-full text-xs font-bold px-2.5 py-2 rounded-xl"></select>
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] font-bold text-[#8C766E] shrink-0">手續費</span>
+            <input type="number" id="transferFee" min="0" step="1" value="0" class="kawaii-input w-full text-xs font-bold px-2.5 py-1.5 rounded-xl" />
           </div>
         </div>
-        <div class="flex items-center gap-2">
-          <span class="text-[11px] font-bold text-[#8C766E] shrink-0">手續費</span>
-          <input type="number" id="transferFee" min="0" step="1" value="0" class="kawaii-input w-full text-xs font-bold px-2.5 py-1.5 rounded-xl" />
+
+        <!-- 明細抽屜（日曆日期 + 店家 + 商品明細 + 備註） -->
+        <div id="detailDrawer" class="hidden space-y-2 bg-[#FAF5F0] p-3 rounded-2xl border border-[#E2D5CE]">
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] font-bold text-[#8C766E] shrink-0">日期</span>
+            <input type="date" id="entryDateVisible" onchange="syncDateFromVisible(this.value)" class="kawaii-input bg-white flex-1 text-xs font-bold px-2.5 py-1.5 rounded-xl" />
+            <button type="button" onclick="setDateOffset(0)" class="text-[11px] font-bold px-2 py-1.5 rounded-xl bg-[#EBF0F7] text-[#5D708A]">今天</button>
+            <button type="button" onclick="setDateOffset(-1)" class="text-[11px] font-bold px-2 py-1.5 rounded-xl bg-[#EBF0F7] text-[#5D708A]">昨天</button>
+          </div>
+
+          <div id="expenseStoreGroup" class="relative flex gap-2 items-center">
+            <input type="text" id="entryStore" placeholder="店家" autocomplete="off"
+              oninput="handleStoreInput()" onfocus="handleStoreInput()" onblur="hideStoreSuggestionsDelayed()"
+              class="kawaii-input flex-1 text-xs font-medium px-3 py-2 rounded-xl" />
+            <button type="button" id="btnOpenProductsModal" onclick="openProductsModal()" class="shrink-0 px-2.5 py-2 rounded-xl bg-[#EBF0F7] border border-[#C3D1E6] text-[#5D708A] text-xs font-bold">
+              ＋ 商品明細
+            </button>
+            <div id="storeSuggestionsBox" class="hidden absolute left-0 right-24 top-full mt-1 bg-[#FFFDFB] border border-[#E2D5CE] rounded-xl shadow-lg z-20 max-h-36 overflow-y-auto divide-y divide-[#F2EAE4]"></div>
+          </div>
+          <input type="text" id="entryNote" placeholder="備註（選填）" class="kawaii-input w-full text-xs font-medium px-3 py-2 rounded-xl" />
         </div>
       </div>
 
-      <!-- 預設收合的明細抽屜（店家 / 商品明細 / 備註） -->
-      <div id="detailDrawer" class="hidden space-y-2 bg-[#FAF5F0] p-3 rounded-2xl border border-[#E2D5CE]">
-        <div id="expenseStoreGroup" class="flex gap-2 items-center">
-          <input type="text" id="entryStore" placeholder="店家" autocomplete="off"
-            oninput="handleStoreInput()" onfocus="handleStoreInput()" onblur="hideStoreSuggestionsDelayed()"
-            class="kawaii-input flex-1 text-xs font-medium px-3 py-2 rounded-xl" />
-          <button type="button" onclick="openProductsModal()" class="shrink-0 px-2.5 py-2 rounded-xl bg-[#EBF0F7] border border-[#C3D1E6] text-[#5D708A] text-xs font-bold">
-            ＋ 商品明細
+      <!-- 3. 底部：金額顯示列 + 快捷鍵（無「改帳本」） + 數字鍵盤 -->
+      <div class="bg-[#EBF0F7] border-t border-[#D4DFED] p-2.5 space-y-2">
+        <div class="flex items-center justify-between bg-white px-3.5 py-2 rounded-2xl border border-[#D4DFED]">
+          <button type="button" id="quickWalletBtn" onclick="openWalletPickerInModal()" class="text-xs font-bold text-[#5D708A] bg-[#EBF0F7] px-3 py-1 rounded-full">
+            錢包
           </button>
+          <div class="text-right">
+            <span class="text-[11px] text-[#8C9BB0] mr-1">NT$</span>
+            <span id="keypadAmountDisplay" class="text-xl font-bold text-[#5D708A]">0</span>
+          </div>
         </div>
-        <input type="text" id="entryNote" placeholder="備註（選填）" class="kawaii-input w-full text-xs font-medium px-3 py-2 rounded-xl" />
-      </div>
-    </div>
 
-    <!-- 3. 底部：金額顯示列 + 功能快捷鍵 + 精簡數字鍵盤（無計算機運算鍵） -->
-    <div class="bg-[#EBF0F7] border-t border-[#D4DFED] p-2.5 space-y-2">
-      <!-- 金額與目前錢包 -->
-      <div class="flex items-center justify-between bg-white px-3.5 py-2 rounded-2xl border border-[#D4DFED]">
-        <button type="button" id="quickWalletBtn" onclick="cycleOrPickWallet()" class="text-xs font-bold text-[#5D708A] bg-[#EBF0F7] px-2.5 py-1 rounded-full">
-          現金(TWD)
-        </button>
-        <div class="text-right">
-          <span class="text-[11px] text-[#8C9BB0] mr-1">NT$</span>
-          <span id="keypadAmountDisplay" class="text-xl font-bold text-[#5D708A]">0</span>
+        <div class="grid grid-cols-3 gap-1.5 text-[11px] font-bold">
+          <button type="button" onclick="openWalletPickerInModal()" class="py-1.5 rounded-xl bg-white/90 text-[#7A655E] border border-[#DCE5F2]">錢包</button>
+          <button type="button" onclick="cycleEntryDateQuick()" id="quickDateBtn" class="py-1.5 rounded-xl bg-white/90 text-[#7A655E] border border-[#DCE5F2]">今天</button>
+          <button type="button" onclick="toggleDetailDrawer()" class="py-1.5 rounded-xl bg-white/90 text-[#5D708A] border border-[#C3D1E6]">日曆 / 明細</button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-1.5">
+          <button type="button" onclick="keypadPress('7')" class="keypad-btn">7</button>
+          <button type="button" onclick="keypadPress('8')" class="keypad-btn">8</button>
+          <button type="button" onclick="keypadPress('9')" class="keypad-btn">9</button>
+          <button type="button" onclick="keypadPress('4')" class="keypad-btn">4</button>
+          <button type="button" onclick="keypadPress('5')" class="keypad-btn">5</button>
+          <button type="button" onclick="keypadPress('6')" class="keypad-btn">6</button>
+          <button type="button" onclick="keypadPress('1')" class="keypad-btn">1</button>
+          <button type="button" onclick="keypadPress('2')" class="keypad-btn">2</button>
+          <button type="button" onclick="keypadPress('3')" class="keypad-btn">3</button>
+          <button type="button" onclick="keypadPress('.')" class="keypad-btn">.</button>
+          <button type="button" onclick="keypadPress('0')" class="keypad-btn">0</button>
+          <button type="button" onclick="keypadBackspace()" class="keypad-btn bg-[#F9EAEF] text-[#B36B7C]">⌫</button>
         </div>
       </div>
 
-      <!-- 快捷功能列（取代計算機上方符號鍵） -->
-      <div class="grid grid-cols-4 gap-1.5 text-[11px] font-bold">
-        <button type="button" onclick="cycleEntryLedgerQuick()" class="py-1.5 rounded-xl bg-white/90 text-[#7A655E] border border-[#DCE5F2]">改帳本</button>
-        <button type="button" onclick="openWalletPickerInModal()" class="py-1.5 rounded-xl bg-white/90 text-[#7A655E] border border-[#DCE5F2]">選錢包</button>
-        <button type="button" onclick="cycleEntryDateQuick()" id="quickDateBtn" class="py-1.5 rounded-xl bg-white/90 text-[#7A655E] border border-[#DCE5F2]">今天</button>
-        <button type="button" onclick="toggleDetailDrawer()" class="py-1.5 rounded-xl bg-white/90 text-[#5D708A] border border-[#C3D1E6]">明細</button>
-      </div>
-
-      <!-- 精簡數字鍵盤（僅 0-9、.、⌫） -->
-      <div class="grid grid-cols-3 gap-1.5">
-        <button type="button" onclick="keypadPress('7')" class="keypad-btn">7</button>
-        <button type="button" onclick="keypadPress('8')" class="keypad-btn">8</button>
-        <button type="button" onclick="keypadPress('9')" class="keypad-btn">9</button>
-        <button type="button" onclick="keypadPress('4')" class="keypad-btn">4</button>
-        <button type="button" onclick="keypadPress('5')" class="keypad-btn">5</button>
-        <button type="button" onclick="keypadPress('6')" class="keypad-btn">6</button>
-        <button type="button" onclick="keypadPress('1')" class="keypad-btn">1</button>
-        <button type="button" onclick="keypadPress('2')" class="keypad-btn">2</button>
-        <button type="button" onclick="keypadPress('3')" class="keypad-btn">3</button>
-        <button type="button" onclick="keypadPress('.')" class="keypad-btn">.</button>
-        <button type="button" onclick="keypadPress('0')" class="keypad-btn">0</button>
-        <button type="button" onclick="keypadBackspace()" class="keypad-btn bg-[#F9EAEF] text-[#B36B7C]">⌫</button>
-      </div>
+      <form id="entryForm" onsubmit="handleEntrySubmit(event)" class="hidden">
+        <input type="hidden" id="editId" />
+        <input type="hidden" id="entryType" value="expense" />
+        <input type="hidden" id="entryWalletId" />
+        <input type="hidden" id="entryCategory" />
+        <input type="date" id="entryDate" />
+        <input type="number" id="entryAmount" />
+      </form>
     </div>
-
-    <!-- 隱藏欄位相容既有提交邏輯 -->
-    <form id="entryForm" onsubmit="handleEntrySubmit(event)" class="hidden">
-      <input type="hidden" id="editId" />
-      <input type="hidden" id="entryType" value="expense" />
-      <input type="hidden" id="entryWalletId" />
-      <input type="hidden" id="entryCategory" />
-      <input type="date" id="entryDate" />
-      <input type="number" id="entryAmount" />
-    </form>
   </div>
-</div>
 
-  <!-- ==================== 彈窗 1B：填寫商品明細視窗（z-[70] 確保浮在新增一筆帳最前方） ==================== -->
+  <!-- ==================== 彈窗 1A：選擇錢包視窗 ==================== -->
+  <div id="walletPickerModal" class="fixed inset-0 bg-[#5E4D47]/45 backdrop-blur-xs hidden items-center justify-center z-[75] px-4">
+    <div class="bg-[#FFFDFB] border-2 border-[#D4C3BA] shadow-2xl w-full max-w-xs rounded-3xl p-5 max-h-[78vh] overflow-y-auto">
+      <div class="flex justify-between items-center mb-3">
+        <h3 class="text-base font-bold text-[#7A655E]">錢包</h3>
+        <button type="button" onclick="closeWalletPickerModal()" class="w-7 h-7 rounded-full bg-[#F9EAEF] border border-[#E2D5CE] text-[#8C766E] font-bold text-xs flex items-center justify-center">✕</button>
+      </div>
+      <div id="walletPickerList" class="space-y-2"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 彈窗 1B：填寫商品明細視窗 ==================== -->
   <div id="productsModal" class="fixed inset-0 bg-[#5E4D47]/45 backdrop-blur-xs hidden items-center justify-center z-[70] px-4">
     <div class="bg-[#FFFDFB] border-2 border-[#D4C3BA] shadow-2xl w-full max-w-xs rounded-3xl p-5 max-h-[82vh] overflow-y-auto">
       <div class="flex justify-between items-center mb-3">
@@ -398,7 +409,7 @@
     </div>
   </div>
 
-  <!-- ==================== 彈窗 1C：刪除帳本（含退回錢包餘額選項） ==================== -->
+  <!-- ==================== 彈窗 1C：刪除帳本 ==================== -->
   <div id="deleteLedgerModal" class="fixed inset-0 bg-[#7A655E]/35 backdrop-blur-xs hidden items-center justify-center z-[65] px-4">
     <div class="kawaii-card w-full max-w-sm rounded-3xl p-5">
       <div class="flex justify-between items-center mb-2">
@@ -506,7 +517,6 @@
         <button onclick="closeBackupModal()" class="w-7 h-7 rounded-full bg-[#F9EAEF] border border-[#E2D5CE] text-[#8C766E] font-bold text-sm flex items-center justify-center">✕</button>
       </div>
 
-      <!-- 個人帳號名稱 -->
       <div class="bg-[#EBF0F7]/75 border border-[#D4DFED] rounded-2xl p-3.5 mb-3">
         <div class="text-xs font-bold text-[#6E8099] mb-2">個人帳號名稱設置</div>
         <div class="flex gap-2">
@@ -516,7 +526,6 @@
         <div id="lastBackupStatus" class="text-[11px] text-[#7E8FA6] mt-2">上次備份時間：尚未備份</div>
       </div>
 
-      <!-- 方法一：完整備份檔 -->
       <div class="bg-[#FAF5F0] border border-[#E2D5CE] rounded-2xl p-3.5 mb-3 space-y-2">
         <div class="text-xs font-bold text-[#7A655E]">方法一：完整備份檔（可存入 Google 雲端硬碟）</div>
         <p class="text-[11px] text-[#9A857D] leading-relaxed">
@@ -533,7 +542,6 @@
         </div>
       </div>
 
-      <!-- 方法二：一鍵備份碼 -->
       <div class="bg-[#FAF5F0] border border-[#E2D5CE] rounded-2xl p-3.5 mb-3 space-y-2">
         <div class="text-xs font-bold text-[#7A655E]">方法二：一鍵備份碼（貼到 LINE 或記事本）</div>
         <div class="flex gap-2">
@@ -546,7 +554,6 @@
         </div>
       </div>
 
-      <!-- 刪除帳號 / 全部重置 -->
       <div class="bg-[#F9EAEF]/75 border border-[#E5BEC7] rounded-2xl p-3.5 space-y-2">
         <div class="text-xs font-bold text-[#B36B7C]">帳號管理與重置</div>
         <p class="text-[11px] text-[#9A857D] leading-relaxed">
@@ -983,7 +990,6 @@
       }
 
       const matched = allStores.filter(s => s.toLowerCase().includes(keyword));
-
       if (matched.length === 0) {
         boxEl.classList.add('hidden');
         return;
@@ -1017,16 +1023,16 @@
       }, 150);
     }
 
-    // --- 彈出視窗填寫商品 1、商品 2 ---
+    // --- 商品明細 ---
     function updateProductBtnBadge() {
       const btn = document.getElementById('btnOpenProductsModal');
       if (!btn) return;
       if (currentProductList.length > 0) {
         btn.textContent = `商品 (${currentProductList.length}項)`;
-        btn.className = 'shrink-0 px-3 py-2 rounded-2xl bg-[#F5E5B8]/80 border border-[#DFC786] text-[#7A655E] text-xs font-bold transition active:scale-95';
+        btn.className = 'shrink-0 px-2.5 py-2 rounded-xl bg-[#F5E5B8]/80 border border-[#DFC786] text-[#7A655E] text-xs font-bold transition active:scale-95';
       } else {
         btn.textContent = '＋ 商品明細';
-        btn.className = 'shrink-0 px-3 py-2 rounded-2xl bg-[#EBF0F7] hover:bg-[#DCE5F2] border border-[#C3D1E6] text-[#5D708A] text-xs font-bold transition active:scale-95';
+        btn.className = 'shrink-0 px-2.5 py-2 rounded-xl bg-[#EBF0F7] hover:bg-[#DCE5F2] border border-[#C3D1E6] text-[#5D708A] text-xs font-bold transition active:scale-95';
       }
     }
 
@@ -1034,9 +1040,7 @@
       const listEl = document.getElementById('productInputsList');
       const itemsToRender = currentProductList.length > 0 ? [...currentProductList] : [''];
       listEl.innerHTML = '';
-      itemsToRender.forEach((val, idx) => {
-        appendProductRowHtml(idx + 1, val);
-      });
+      itemsToRender.forEach((val, idx) => appendProductRowHtml(idx + 1, val));
 
       const modal = document.getElementById('productsModal');
       modal.classList.remove('hidden');
@@ -1074,9 +1078,7 @@
 
     function saveProductsFromModal() {
       const inputs = document.querySelectorAll('#productInputsList .product-val-input');
-      currentProductList = Array.from(inputs)
-        .map(inp => inp.value.trim())
-        .filter(Boolean);
+      currentProductList = Array.from(inputs).map(inp => inp.value.trim()).filter(Boolean);
       updateProductBtnBadge();
       closeProductsModal();
     }
@@ -1239,7 +1241,7 @@
       let expenseSum = 0;
       ledgerEntries.forEach(e => {
         if (e.type === 'income') incomeSum += Number(e.amount);
-        else expenseSum += Number(e.amount);
+        else if (e.type === 'expense') expenseSum += Number(e.amount);
       });
       const net = incomeSum - expenseSum;
 
@@ -1276,7 +1278,7 @@
         let dayExp = 0;
         dayItems.forEach(i => {
           if (i.type === 'income') dayInc += Number(i.amount);
-          else dayExp += Number(i.amount);
+          else if (i.type === 'expense') dayExp += Number(i.amount);
         });
 
         let summaryParts = [];
@@ -1288,22 +1290,23 @@
 
         let itemsHtml = dayItems.map((item, idx) => {
           const isIncome = item.type === 'income';
+          const isTransfer = item.type === 'transfer';
           const iconKey = findCategoryIconKey(item.type, item.category);
           const wallet = findWalletById(item.walletId);
 
           const storeText = item.store || '';
           const noteText = item.note !== undefined ? item.note : (item.item || '');
-          const productList = !isIncome ? normalizeEntryProducts(item) : [];
+          const productList = item.type === 'expense' ? normalizeEntryProducts(item) : [];
           const hasProducts = productList.length > 0;
           const isExpanded = expandedEntryIds.has(item.id);
 
-          const primaryTitle = isIncome
-            ? (noteText || item.category)
-            : (storeText || noteText || item.category);
+          const primaryTitle = isTransfer
+            ? (noteText || '帳戶轉帳')
+            : (isIncome ? (noteText || item.category) : (storeText || noteText || item.category));
 
-          const subText = isIncome
-            ? item.category
-            : [item.category, noteText].filter(Boolean).join(' · ');
+          const subText = isTransfer
+            ? '轉帳'
+            : (isIncome ? item.category : [item.category, noteText].filter(Boolean).join(' · '));
 
           return `
             <div class="py-2.5 ${idx !== dayItems.length - 1 ? 'border-b border-[#F2EAE4]' : ''}">
@@ -1314,7 +1317,7 @@
                       ? 'bg-[#F5E5B8]/35 border-[#EAD59B]'
                       : 'bg-[#FAF5F0] border-[#E2D5CE]'
                   }">
-                    ${getCatIconSvg(iconKey)}
+                    ${isTransfer ? getWalletIconSvg(wallet ? wallet.iconKey : 'debitCard') : getCatIconSvg(iconKey)}
                   </div>
                   <div class="min-w-0">
                     <div class="flex items-center gap-1.5 flex-wrap">
@@ -1335,11 +1338,11 @@
 
                 <div class="flex items-center gap-2 shrink-0 ml-2">
                   <div class="text-right">
-                    <div class="font-bold text-sm ${isIncome ? 'text-[#7D9468]' : 'text-[#C97B8E]'}">
-                      ${isIncome ? '+' : '-'}NT$${Number(item.amount).toLocaleString()}
+                    <div class="font-bold text-sm ${isTransfer ? 'text-[#6E8099]' : (isIncome ? 'text-[#7D9468]' : 'text-[#C97B8E]')}">
+                      ${isTransfer ? '' : (isIncome ? '+' : '-')}NT$${Number(item.amount).toLocaleString()}
                     </div>
                   </div>
-                 <button onclick="openEntryModal('${item.id}')" class="px-2.5 py-1 rounded-xl bg-[#FAF5F0] hover:bg-[#EBF0F7] border border-[#E2D5CE] text-[11px] font-bold text-[#7E8FA6] active:scale-95">編輯</button>
+                  <button onclick="openEntryModal('${item.id}')" class="px-2.5 py-1 rounded-xl bg-[#FAF5F0] hover:bg-[#EBF0F7] border border-[#E2D5CE] text-[11px] font-bold text-[#7E8FA6] active:scale-95">編輯</button>
                 </div>
               </div>
 
@@ -1374,7 +1377,7 @@
       });
     }
 
-    // --- 圖表分析頁面渲染 ---
+    // --- 圖表分析 ---
     function setChartType(type) {
       chartState.type = type;
       renderChartPage();
@@ -1404,16 +1407,11 @@
 
     function polarToCartesian(cx, cy, r, angleDeg) {
       const rad = (angleDeg - 90) * Math.PI / 180;
-      return {
-        x: cx + r * Math.cos(rad),
-        y: cy + r * Math.sin(rad)
-      };
+      return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
     }
 
     function createDonutSlicePath(cx, cy, rOuter, rInner, startAngle, endAngle) {
-      if (endAngle - startAngle >= 359.99) {
-        endAngle = startAngle + 359.99;
-      }
+      if (endAngle - startAngle >= 359.99) endAngle = startAngle + 359.99;
       const p1 = polarToCartesian(cx, cy, rOuter, startAngle);
       const p2 = polarToCartesian(cx, cy, rOuter, endAngle);
       const p3 = polarToCartesian(cx, cy, rInner, endAngle);
@@ -1520,17 +1518,8 @@
           exactRatio: item.amount / total
         }));
 
-      const size = 280;
-      const cx = size / 2;
-      const cy = size / 2;
-      const rOuter = 94;
-      const rInner = 50;
-      const rIconBadge = 104;
-
-      let currentAngle = 0;
-      let pathsHtml = '';
-      let labelsHtml = '';
-      let badgesHtml = '';
+      const size = 280, cx = size / 2, cy = size / 2, rOuter = 94, rInner = 50, rIconBadge = 104;
+      let currentAngle = 0, pathsHtml = '', labelsHtml = '', badgesHtml = '';
 
       slices.forEach(slice => {
         const sweep = slice.exactRatio * 360;
@@ -1539,66 +1528,48 @@
         const midAngle = startAngle + sweep / 2;
         currentAngle = endAngle;
 
-        const d = createDonutSlicePath(cx, cy, rOuter, rInner, startAngle, endAngle);
-        pathsHtml += `<path d="${d}" fill="${slice.color}" stroke="#FFFDFB" stroke-width="2" />`;
+        pathsHtml += `<path d="${createDonutSlicePath(cx, cy, rOuter, rInner, startAngle, endAngle)}" fill="${slice.color}" stroke="#FFFDFB" stroke-width="2" />`;
 
         if (slice.percent >= 5) {
           const pos = polarToCartesian(cx, cy, (rOuter + rInner) / 2, midAngle);
-          labelsHtml += `
-            <text x="${pos.x}" y="${pos.y}" fill="#FFFFFF" font-size="11" font-weight="700" text-anchor="middle" dominant-baseline="central">
-              ${slice.percent}%
-            </text>
-          `;
+          labelsHtml += `<text x="${pos.x}" y="${pos.y}" fill="#FFFFFF" font-size="11" font-weight="700" text-anchor="middle" dominant-baseline="central">${slice.percent}%</text>`;
         }
 
         if (slice.percent >= 3) {
           const bPos = polarToCartesian(cx, cy, rIconBadge, midAngle);
-          const leftPct = (bPos.x / size) * 100;
-          const topPct = (bPos.y / size) * 100;
           badgesHtml += `
-            <div style="left:${leftPct}%; top:${topPct}%; border-color:${slice.color};"
+            <div style="left:${(bPos.x / size) * 100}%; top:${(bPos.y / size) * 100}%; border-color:${slice.color};"
                  class="absolute -translate-x-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[#FFFDFB] border-2 shadow-sm p-1 flex items-center justify-center">
               ${slice.iconSvg}
-            </div>
-          `;
+            </div>`;
         }
       });
 
       visualArea.innerHTML = `
         <div class="relative w-[280px] h-[280px] mx-auto select-none">
-          <svg viewBox="0 0 ${size} ${size}" class="w-full h-full">
-            ${pathsHtml}
-            ${labelsHtml}
-          </svg>
+          <svg viewBox="0 0 ${size} ${size}" class="w-full h-full">${pathsHtml}${labelsHtml}</svg>
           ${badgesHtml}
           <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
             <span class="text-[11px] font-bold text-[#9A857D]">${chartState.type === 'expense' ? '總支出' : '總收入'}</span>
-            <span class="text-base font-bold ${chartState.type === 'expense' ? 'text-[#C97B8E]' : 'text-[#7D9468]'} mt-0.5">
-              NT$${total.toLocaleString()}
-            </span>
+            <span class="text-base font-bold ${chartState.type === 'expense' ? 'text-[#C97B8E]' : 'text-[#7D9468]'} mt-0.5">NT$${total.toLocaleString()}</span>
           </div>
-        </div>
-      `;
+        </div>`;
 
       listArea.innerHTML = slices.map(slice => `
         <div class="flex items-center justify-between py-3">
           <div class="flex items-center gap-2.5 min-w-0">
             <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color:${slice.color};"></span>
-            <div class="w-9 h-9 rounded-xl bg-[#FAF5F0] border border-[#E2D5CE] p-1.5 shrink-0">
-              ${slice.iconSvg}
-            </div>
+            <div class="w-9 h-9 rounded-xl bg-[#FAF5F0] border border-[#E2D5CE] p-1.5 shrink-0">${slice.iconSvg}</div>
             <span class="font-bold text-sm text-[#7A655E] truncate">${escapeHtml(slice.label)}</span>
           </div>
-
           <div class="flex items-center gap-4 shrink-0">
             <span class="text-xs font-bold text-[#8C766E] w-9 text-right">${slice.percent}%</span>
             <span class="text-sm font-bold text-[#7A655E] w-24 text-right">NT$${slice.amount.toLocaleString()}</span>
           </div>
-        </div>
-      `).join('');
+        </div>`).join('');
     }
 
-    // --- 錢包頁面渲染 ---
+    // --- 錢包頁面 ---
     function toggleHideBalance() {
       hideWalletNumbers = !hideWalletNumbers;
       renderWalletPage();
@@ -1611,23 +1582,18 @@
     }
 
     function renderWalletPage() {
-      let totalAssets = 0;
-      let totalDebt = 0;
+      let totalAssets = 0, totalDebt = 0;
 
       appData.wallets.forEach(w => {
         if (w.includeInTotal === false) return;
         const typeDef = WALLET_TYPE_DEFS.find(t => t.type === w.type);
         const bal = Number(w.balance) || 0;
-        if (typeDef && typeDef.isDebt) {
-          totalDebt += Math.abs(bal);
-        } else {
-          if (bal >= 0) totalAssets += bal;
-          else totalDebt += Math.abs(bal);
-        }
+        if (typeDef && typeDef.isDebt) totalDebt += Math.abs(bal);
+        else if (bal >= 0) totalAssets += bal;
+        else totalDebt += Math.abs(bal);
       });
 
-      const netWorth = totalAssets - totalDebt;
-      document.getElementById('walletNetWorth').textContent = formatMoneyDisplay(netWorth);
+      document.getElementById('walletNetWorth').textContent = formatMoneyDisplay(totalAssets - totalDebt);
       document.getElementById('walletTotalAssets').textContent = formatMoneyDisplay(totalAssets);
       document.getElementById('walletTotalDebt').textContent = formatMoneyDisplay(totalDebt);
 
@@ -1657,46 +1623,38 @@
                 ${w.note ? `<div class="text-[11px] text-[#A8948C] truncate">${escapeHtml(w.note)}</div>` : ''}
               </div>
             </div>
-
             <div class="text-right shrink-0 ml-2">
               <div class="font-bold text-sm ${groupDef.isDebt && w.balance > 0 ? 'text-[#C97B8E]' : 'text-[#7A655E]'}">
                 ${formatMoneyDisplay(w.balance)}
               </div>
               <div class="text-[10px] text-[#B09C94]">TWD(1.0)</div>
             </div>
-          </div>
-        `).join('');
+          </div>`).join('');
 
         card.innerHTML = `
           <div class="flex items-center justify-between px-4 py-2 bg-[#FAF5F0] border-b border-[#EFE6E0]">
             <span class="text-xs font-bold text-[#8C766E]">${groupDef.label}</span>
             <span class="text-xs font-bold text-[#9A857D]">${sumLabel}: ${formatMoneyDisplay(groupSum)}</span>
           </div>
-          <div>${rowsHtml}</div>
-        `;
-
+          <div>${rowsHtml}</div>`;
         container.appendChild(card);
       });
     }
 
-    // --- 新建 / 編輯錢包流程 ---
+    // --- 新建 / 編輯錢包 ---
     function openNewWalletTypeModal() {
       const listEl = document.getElementById('walletTypeList');
       listEl.innerHTML = WALLET_TYPE_DEFS.map(def => `
         <button type="button" onclick="openCreateWalletForm('${def.type}')" class="w-full flex items-center justify-between p-3.5 text-left hover:bg-[#FAF5F0] transition">
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-2xl bg-[#FAF5F0] border border-[#E2D5CE] flex items-center justify-center p-1.5 shrink-0">
-              ${getWalletIconSvg(def.defaultIcon)}
-            </div>
+            <div class="w-10 h-10 rounded-2xl bg-[#FAF5F0] border border-[#E2D5CE] flex items-center justify-center p-1.5 shrink-0">${getWalletIconSvg(def.defaultIcon)}</div>
             <div>
               <div class="font-bold text-sm text-[#7A655E]">${def.label}</div>
               <div class="text-[11px] text-[#A8948C]">${def.desc}</div>
             </div>
           </div>
           <span class="text-[#B09C94] font-bold">›</span>
-        </button>
-      `).join('');
-
+        </button>`).join('');
       const modal = document.getElementById('walletTypeModal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
@@ -1710,16 +1668,12 @@
 
     function renderWalletIconPicker(selectedKey) {
       const container = document.getElementById('walletIconPicker');
-      container.innerHTML = Object.entries(WALLET_ICONS).map(([key, item]) => {
-        const active = key === selectedKey;
-        return `
-          <button type="button" onclick="pickWalletIcon('${key}')" class="flex flex-col items-center p-1.5 rounded-xl border transition ${
-            active ? 'bg-[#EBF0F7] border-[#9FB6D4]' : 'bg-white border-[#E2D5CE]'
-          }">
-            <div class="w-7 h-7">${item.svg}</div>
-          </button>
-        `;
-      }).join('');
+      container.innerHTML = Object.entries(WALLET_ICONS).map(([key, item]) => `
+        <button type="button" onclick="pickWalletIcon('${key}')" class="flex flex-col items-center p-1.5 rounded-xl border transition ${
+          key === selectedKey ? 'bg-[#EBF0F7] border-[#9FB6D4]' : 'bg-white border-[#E2D5CE]'
+        }">
+          <div class="w-7 h-7">${item.svg}</div>
+        </button>`).join('');
     }
 
     function pickWalletIcon(key) {
@@ -1730,7 +1684,6 @@
     function openCreateWalletForm(type) {
       closeWalletTypeModal();
       const def = WALLET_TYPE_DEFS.find(d => d.type === type) || WALLET_TYPE_DEFS[0];
-
       document.getElementById('walletFormTitle').textContent = `新增 ${def.label}`;
       document.getElementById('walletTypeBadge').textContent = def.label;
       document.getElementById('editWalletId').value = '';
@@ -1741,10 +1694,8 @@
       document.getElementById('walletIncludeTotal').checked = true;
       document.getElementById('walletNote').value = '';
       document.getElementById('btnDeleteWallet').classList.add('hidden');
-
       document.getElementById('selectedWalletIcon').value = def.defaultIcon;
       renderWalletIconPicker(def.defaultIcon);
-
       const modal = document.getElementById('walletFormModal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
@@ -1754,8 +1705,7 @@
       const wallet = appData.wallets.find(w => w.id === walletId);
       if (!wallet) return;
       const def = WALLET_TYPE_DEFS.find(d => d.type === wallet.type) || WALLET_TYPE_DEFS[0];
-
-      document.getElementById('walletFormTitle').textContent = `編輯帳戶`;
+      document.getElementById('walletFormTitle').textContent = '編輯帳戶';
       document.getElementById('walletTypeBadge').textContent = def.label;
       document.getElementById('editWalletId').value = wallet.id;
       document.getElementById('walletCategoryType').value = wallet.type;
@@ -1764,14 +1714,9 @@
       document.getElementById('walletAmountLabel').textContent = def.isDebt ? '目前負債金額 (NT$)' : '目前餘額 (NT$)';
       document.getElementById('walletIncludeTotal').checked = wallet.includeInTotal !== false;
       document.getElementById('walletNote').value = wallet.note || '';
-
-      const delBtn = document.getElementById('btnDeleteWallet');
-      if (appData.wallets.length > 1) delBtn.classList.remove('hidden');
-      else delBtn.classList.add('hidden');
-
+      document.getElementById('btnDeleteWallet').classList.toggle('hidden', appData.wallets.length <= 1);
       document.getElementById('selectedWalletIcon').value = wallet.iconKey || def.defaultIcon;
       renderWalletIconPicker(wallet.iconKey || def.defaultIcon);
-
       const modal = document.getElementById('walletFormModal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
@@ -1795,21 +1740,10 @@
 
       if (id) {
         const idx = appData.wallets.findIndex(w => w.id === id);
-        if (idx > -1) {
-          appData.wallets[idx] = { ...appData.wallets[idx], name, balance, iconKey, includeInTotal, note };
-        }
+        if (idx > -1) appData.wallets[idx] = { ...appData.wallets[idx], name, balance, iconKey, includeInTotal, note };
       } else {
-        appData.wallets.push({
-          id: 'w_' + Date.now(),
-          name,
-          type,
-          balance,
-          iconKey,
-          includeInTotal,
-          note
-        });
+        appData.wallets.push({ id: 'w_' + Date.now(), name, type, balance, iconKey, includeInTotal, note });
       }
-
       saveData();
       closeWalletFormModal();
     }
@@ -1826,94 +1760,70 @@
 
     // --- 記一筆帳 ---
     function setEntryType(type, selectedCat = null) {
-      const typeInput = document.getElementById('entryType');
-      if (typeInput) typeInput.value = type;
-    
+      document.getElementById('entryType').value = type;
       const isTransfer = type === 'transfer';
-      const btnExp = document.getElementById('btnTypeExpense');
-      const btnInc = document.getElementById('btnTypeIncome');
-      const btnTrf = document.getElementById('btnTypeTransfer');
-      const expenseStoreGroup = document.getElementById('expenseStoreGroup');
-      const categorySection = document.getElementById('categorySection');
-      const transferSection = document.getElementById('transferSection');
-      const labelWallet = document.getElementById('labelWalletSelect');
-      const boxEl = document.getElementById('storeSuggestionsBox');
-    
-      if (boxEl) boxEl.classList.add('hidden');
-      if (categorySection) categorySection.classList.toggle('hidden', isTransfer);
-      if (transferSection) transferSection.classList.toggle('hidden', !isTransfer);
-      if (expenseStoreGroup) expenseStoreGroup.classList.toggle('hidden', type !== 'expense');
-    
+      document.getElementById('categorySection').classList.toggle('hidden', isTransfer);
+      document.getElementById('transferSection').classList.toggle('hidden', !isTransfer);
+      document.getElementById('expenseStoreGroup').classList.toggle('hidden', type !== 'expense');
+      document.getElementById('storeSuggestionsBox').classList.add('hidden');
+
       const activeCls = 'px-3.5 py-1 rounded-full text-xs font-bold bg-[#7A655E] text-white transition';
       const idleCls = 'px-3.5 py-1 rounded-full text-xs font-bold text-[#7A655E] transition';
-      if (btnExp) btnExp.className = type === 'expense' ? activeCls : idleCls;
-      if (btnInc) btnInc.className = type === 'income' ? activeCls : idleCls;
-      if (btnTrf) btnTrf.className = type === 'transfer' ? activeCls : idleCls;
-    
-      if (labelWallet) {
-        labelWallet.textContent =
-          type === 'income' ? '選擇入帳錢包（自動增加餘額）' : '選擇付款錢包（自動扣款）';
-      }
-    
-      if (!isTransfer && typeof renderCategoryChips === 'function') {
-        renderCategoryChips(type, selectedCat);
-      }
+      document.getElementById('btnTypeExpense').className = type === 'expense' ? activeCls : idleCls;
+      document.getElementById('btnTypeIncome').className = type === 'income' ? activeCls : idleCls;
+      document.getElementById('btnTypeTransfer').className = type === 'transfer' ? activeCls : idleCls;
+
+      if (!isTransfer) renderCategoryChips(type, selectedCat);
     }
 
-    function renderEntryWalletChips(selectedWalletId = null) {
-      const container = document.getElementById('entryWalletChips');
-      const hiddenInput = document.getElementById('entryWalletId');
-      const quickBtn = document.getElementById('quickWalletBtn');
-    
-      const wallets = (typeof appData !== 'undefined' && Array.isArray(appData.wallets))
-        ? appData.wallets
-        : (typeof state !== 'undefined' && Array.isArray(state.wallets) ? state.wallets : []);
-      const entries = (typeof appData !== 'undefined' && Array.isArray(appData.entries))
-        ? appData.entries
-        : [];
-    
-      const lastEntry = entries[entries.length - 1];
-      const fallbackWalletId = (lastEntry && wallets.some(w => w.id === lastEntry.walletId))
-        ? lastEntry.walletId
-        : (wallets[0] ? wallets[0].id : '');
-    
-      const activeId = (selectedWalletId && wallets.some(w => w.id === selectedWalletId))
-        ? selectedWalletId
-        : fallbackWalletId;
-    
-      if (hiddenInput) hiddenInput.value = activeId;
-    
-      const chosen = wallets.find(w => String(w.id) === String(activeId)) || wallets[0] || null;
-      if (quickBtn) {
-        quickBtn.textContent = chosen ? `${chosen.name}(${chosen.currency || 'TWD'})` : '無錢包';
-      }
-    
-      if (!container) return;
-    
-      container.innerHTML = wallets.map(w => {
-        const isSelected = w.id === activeId;
-        return `
-          <button type="button" onclick="selectEntryWallet('${w.id}')" class="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1.5 rounded-full border ${
-            isSelected
-              ? 'bg-[#EBF0F7] border-[#9FB6D4] text-[#5D708A]'
-              : 'bg-[#FAF5F0] border-[#E2D5CE] text-[#9A857D] hover:bg-white'
-          }">${w.name}</button>
-        `;
-      }).join('');
+    function updateWalletButtonLabel(walletId) {
+      const btn = document.getElementById('quickWalletBtn');
+      const w = appData.wallets.find(item => item.id === walletId);
+      if (btn) btn.textContent = w ? `錢包 · ${w.name}` : '錢包';
     }
 
     function selectEntryWallet(walletId) {
-      renderEntryWalletChips(walletId);
+      document.getElementById('entryWalletId').value = walletId;
+      updateWalletButtonLabel(walletId);
+      closeWalletPickerModal();
+    }
+
+    function openWalletPickerInModal() {
+      const currentId = document.getElementById('entryWalletId').value;
+      const listEl = document.getElementById('walletPickerList');
+      listEl.innerHTML = appData.wallets.map(w => {
+        const active = w.id === currentId;
+        return `
+          <button type="button" onclick="selectEntryWallet('${w.id}')" class="w-full flex items-center justify-between p-3 rounded-2xl border text-left transition ${
+            active ? 'bg-[#EBF0F7] border-[#9FB6D4]' : 'bg-[#FAF5F0] border-[#E2D5CE] hover:bg-white'
+          }">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-9 h-9 rounded-xl bg-white border border-[#E2D5CE] p-1.5 shrink-0">${getWalletIconSvg(w.iconKey)}</div>
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-[#7A655E] truncate">${escapeHtml(w.name)}</div>
+                <div class="text-[10px] text-[#9A857D]">NT$${Number(w.balance || 0).toLocaleString()}</div>
+              </div>
+            </div>
+            ${active ? '<span class="text-xs font-bold text-[#5D708A]">✓</span>' : ''}
+          </button>`;
+      }).join('');
+
+      const modal = document.getElementById('walletPickerModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeWalletPickerModal() {
+      const modal = document.getElementById('walletPickerModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
     }
 
     function renderCategoryChips(type, selectedCat = null) {
       const list = appData.categories[type] || [];
       const chipsEl = document.getElementById('categoryChips');
       const hiddenInput = document.getElementById('entryCategory');
-
-      const activeCat = selectedCat && list.some(c => c.name === selectedCat)
-        ? selectedCat
-        : '';
+      const activeCat = selectedCat && list.some(c => c.name === selectedCat) ? selectedCat : '';
       hiddenInput.value = activeCat;
 
       chipsEl.innerHTML = list.map(cat => {
@@ -1921,74 +1831,111 @@
         return `
           <button type="button" onclick="selectCategory('${escapeHtml(cat.name)}')" class="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1.5 rounded-full border transition ${
             isSelected
-              ? (type === 'expense'
-                  ? 'bg-[#F9EAEF] border-[#E5BEC7] text-[#7A655E]'
-                  : 'bg-[#F5E5B8]/65 border-[#DFC786] text-[#7A655E]')
+              ? (type === 'expense' ? 'bg-[#F9EAEF] border-[#E5BEC7] text-[#7A655E]' : 'bg-[#F5E5B8]/65 border-[#DFC786] text-[#7A655E]')
               : 'bg-[#FAF5F0] border-[#E2D5CE] text-[#9A857D] hover:bg-white'
           }">
             <span class="w-4 h-4 inline-block">${getCatIconSvg(cat.iconKey)}</span>
-            <span>${escapeHtml(cat.name)}</span>
-          </button>
-        `;
+            <span class="truncate">${escapeHtml(cat.name)}</span>
+          </button>`;
       }).join('');
     }
 
     function selectCategory(catName) {
-      const type = document.getElementById('entryType').value;
-      renderCategoryChips(type, catName);
+      renderCategoryChips(document.getElementById('entryType').value, catName);
+    }
+
+    function formatLocalDate(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function syncDateFromVisible(val) {
+      if (!val) return;
+      document.getElementById('entryDate').value = val;
+      updateQuickDateLabel(val);
+    }
+
+    function setDateOffset(offsetDays) {
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDays);
+      const str = formatLocalDate(d);
+      document.getElementById('entryDate').value = str;
+      document.getElementById('entryDateVisible').value = str;
+      updateQuickDateLabel(str);
+    }
+
+    function updateQuickDateLabel(dateStr) {
+      const btn = document.getElementById('quickDateBtn');
+      if (!btn) return;
+      const todayStr = formatLocalDate(new Date());
+      const y = new Date();
+      y.setDate(y.getDate() - 1);
+      const yesterdayStr = formatLocalDate(y);
+
+      if (dateStr === todayStr) btn.textContent = '今天';
+      else if (dateStr === yesterdayStr) btn.textContent = '昨天';
+      else btn.textContent = dateStr.slice(5).replace('-', '/');
     }
 
     function openEntryModal(id = null) {
       const modal = document.getElementById('entryModal');
-      if (!modal) return;
-    
       const title = document.getElementById('modalTitle');
       const delBtn = document.getElementById('btnDeleteEntryInModal');
       const editIdEl = document.getElementById('editId');
       const dateEl = document.getElementById('entryDate');
+      const dateVisEl = document.getElementById('entryDateVisible');
       const storeEl = document.getElementById('entryStore');
       const noteEl = document.getElementById('entryNote');
       const amountEl = document.getElementById('entryAmount');
-    
-      if (id && typeof appData !== 'undefined' && Array.isArray(appData.entries)) {
-        const target = appData.entries.find((e) => e.id === id);
+      const walletInput = document.getElementById('entryWalletId');
+
+      if (id) {
+        const target = appData.entries.find(e => e.id === id);
         if (!target) return;
-        if (title) title.textContent = '編輯紀錄';
-        if (delBtn) delBtn.classList.remove('hidden');
-        if (editIdEl) editIdEl.value = target.id;
-        if (dateEl) dateEl.value = target.date;
-        if (storeEl) storeEl.value = target.store || '';
-        if (typeof normalizeEntryProducts === 'function') {
-          currentProductList = normalizeEntryProducts(target);
-        }
-        if (typeof updateProductBtnBadge === 'function') updateProductBtnBadge();
-        if (noteEl) noteEl.value = target.note !== undefined ? target.note : (target.item || '');
-        if (amountEl) amountEl.value = target.amount;
-        if (typeof syncAmountFromKeypad === 'function') syncAmountFromKeypad(String(target.amount || ''));
-        if (typeof renderEntryWalletChips === 'function') renderEntryWalletChips(target.walletId);
-        if (typeof setEntryType === 'function') setEntryType(target.type || 'expense', target.category);
+        title.textContent = '編輯紀錄';
+        delBtn.classList.remove('hidden');
+        editIdEl.value = target.id;
+        dateEl.value = target.date;
+        dateVisEl.value = target.date;
+        updateQuickDateLabel(target.date);
+        storeEl.value = target.store || '';
+        currentProductList = normalizeEntryProducts(target);
+        updateProductBtnBadge();
+        noteEl.value = target.note !== undefined ? target.note : (target.item || '');
+        amountEl.value = target.amount;
+        syncAmountFromKeypad(String(target.amount || ''));
+        const wId = target.walletId || (appData.wallets[0] && appData.wallets[0].id) || '';
+        walletInput.value = wId;
+        updateWalletButtonLabel(wId);
+        setEntryType(target.type || 'expense', target.category);
+        populateEntryLedgers(target.ledgerId || appData.activeLedgerId);
       } else {
-        if (title) title.textContent = '新增一筆帳';
-        if (delBtn) delBtn.classList.add('hidden');
-        if (editIdEl) editIdEl.value = '';
-        if (dateEl) dateEl.value = new Date().toISOString().split('T')[0];
-        if (storeEl) storeEl.value = '';
-        if (typeof currentProductList !== 'undefined') currentProductList = [];
-        if (typeof updateProductBtnBadge === 'function') updateProductBtnBadge();
-        if (noteEl) noteEl.value = '';
-        if (amountEl) amountEl.value = '';
-        if (typeof syncAmountFromKeypad === 'function') syncAmountFromKeypad('');
-        if (typeof renderEntryWalletChips === 'function') renderEntryWalletChips();
-        if (typeof setEntryType === 'function') setEntryType('expense');
+        const todayStr = formatLocalDate(new Date());
+        title.textContent = '新增帳本';
+        delBtn.classList.add('hidden');
+        editIdEl.value = '';
+        dateEl.value = todayStr;
+        dateVisEl.value = todayStr;
+        updateQuickDateLabel(todayStr);
+        storeEl.value = '';
+        currentProductList = [];
+        updateProductBtnBadge();
+        noteEl.value = '';
+        amountEl.value = '';
+        syncAmountFromKeypad('');
+        const lastEntry = appData.entries[appData.entries.length - 1];
+        const fallbackWalletId = (lastEntry && appData.wallets.some(w => w.id === lastEntry.walletId))
+          ? lastEntry.walletId
+          : (appData.wallets[0] ? appData.wallets[0].id : '');
+        walletInput.value = fallbackWalletId;
+        updateWalletButtonLabel(fallbackWalletId);
+        setEntryType('expense');
+        populateEntryLedgers(appData.activeLedgerId);
       }
-    
-      if (typeof populateEntryLedgers === 'function') {
-        populateEntryLedgers(typeof currentLedgerId !== 'undefined' ? currentLedgerId : '');
-      }
-      if (typeof populateTransferWallets === 'function') {
-        populateTransferWallets();
-      }
-    
+
+      populateTransferWallets();
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     }
@@ -1998,6 +1945,7 @@
       modal.classList.add('hidden');
       modal.classList.remove('flex');
     }
+
     function deleteEntryFromModal() {
       const id = document.getElementById('editId').value;
       if (!id) return;
@@ -2024,31 +1972,57 @@
       e.preventDefault();
       const id = document.getElementById('editId').value;
       const type = document.getElementById('entryType').value;
-      const walletId = document.getElementById('entryWalletId').value;
-      const category = document.getElementById('entryCategory').value;
-      const date = document.getElementById('entryDate').value;
+      const ledgerId = document.getElementById('entryLedgerId').value || appData.activeLedgerId;
+      const walletId = document.getElementById('entryWalletId').value || (appData.wallets[0] && appData.wallets[0].id);
+      const date = document.getElementById('entryDate').value || formatLocalDate(new Date());
+      const amount = Number(document.getElementById('entryAmount').value) || 0;
+      const note = document.getElementById('entryNote').value.trim();
+
+      if (type === 'transfer') {
+        const fromId = document.getElementById('transferFromId').value;
+        const toId = document.getElementById('transferToId').value;
+        const fee = Number(document.getElementById('transferFee').value) || 0;
+        if (!applyTransferBalance(fromId, toId, amount, fee)) {
+          alert('請選擇不同的轉出與轉入帳戶，並輸入大於 0 的金額。');
+          return;
+        }
+        const fromW = findWalletById(fromId);
+        const toW = findWalletById(toId);
+        appData.entries.push({
+          id: Date.now().toString(),
+          ledgerId,
+          walletId: fromId,
+          type: 'transfer',
+          category: '轉帳',
+          date,
+          store: '',
+          productList: [],
+          note: note || `${fromW ? fromW.name : ''} → ${toW ? toW.name : ''}`,
+          amount
+        });
+        appData.activeLedgerId = ledgerId;
+        saveData();
+        closeEntryModal();
+        return;
+      }
+
+      const category = document.getElementById('entryCategory').value || (appData.categories[type]?.[0]?.name || '其他');
       const store = type === 'expense' ? document.getElementById('entryStore').value.trim() : '';
       const productList = type === 'expense' ? [...currentProductList] : [];
-      const note = document.getElementById('entryNote').value.trim();
-      const amount = Number(document.getElementById('entryAmount').value);
 
       if (id) {
         const idx = appData.entries.findIndex(entry => entry.id === id);
         if (idx > -1) {
           const old = appData.entries[idx];
-          if (old.walletId) applyWalletDelta(old.walletId, old.type, old.amount, -1);
+          if (old.walletId && old.type !== 'transfer') applyWalletDelta(old.walletId, old.type, old.amount, -1);
           applyWalletDelta(walletId, type, amount, 1);
-
-          appData.entries[idx] = {
-            ...old,
-            type, walletId, category, date, store, productList, note, amount
-          };
+          appData.entries[idx] = { ...old, ledgerId, type, walletId, category, date, store, productList, note, amount };
         }
       } else {
         applyWalletDelta(walletId, type, amount, 1);
         appData.entries.push({
           id: Date.now().toString(),
-          ledgerId: appData.activeLedgerId,
+          ledgerId,
           walletId,
           type,
           category,
@@ -2060,6 +2034,7 @@
         });
       }
 
+      appData.activeLedgerId = ledgerId;
       saveData();
       closeEntryModal();
     }
@@ -2068,7 +2043,7 @@
       const target = appData.entries.find(e => e.id === id);
       if (!target) return;
       if (confirm('確定要刪除這筆紀錄嗎？（錢包餘額會自動回沖）')) {
-        if (target.walletId) applyWalletDelta(target.walletId, target.type, target.amount, -1);
+        if (target.walletId && target.type !== 'transfer') applyWalletDelta(target.walletId, target.type, target.amount, -1);
         appData.entries = appData.entries.filter(e => e.id !== id);
         saveData();
       }
@@ -2092,17 +2067,13 @@
     }
 
     function saveUserProfile() {
-      const name = document.getElementById('profileUserName').value.trim();
-      appData.profile.userName = name;
+      appData.profile.userName = document.getElementById('profileUserName').value.trim();
       saveData();
       alert('個人帳號名稱已儲存！');
     }
 
     function clearAccountNameOnly() {
-      if (!appData.profile.userName) {
-        alert('目前尚未設定個人帳號名稱喔！');
-        return;
-      }
+      if (!appData.profile.userName) { alert('目前尚未設定個人帳號名稱喔！'); return; }
       if (confirm('確定要清除個人帳號名稱嗎？（不會刪除你的帳本與錢包資料）')) {
         appData.profile.userName = '';
         document.getElementById('profileUserName').value = '';
@@ -2112,12 +2083,8 @@
     }
 
     function resetAllAccountData() {
-      if (!confirm('⚠️ 警告：此動作會刪除所有帳本、收支明細、錢包帳戶與帳號設定，並恢復成全新空白狀態，無法復原！\n\n確定要刪除帳號並全部重置嗎？')) {
-        return;
-      }
-      if (!confirm('請再次確認：真的要清空全部資料並重新開始嗎？')) {
-        return;
-      }
+      if (!confirm('⚠️ 警告：此動作會刪除所有帳本、收支明細、錢包帳戶與帳號設定，並恢復成全新空白狀態，無法復原！\n\n確定要刪除帳號並全部重置嗎？')) return;
+      if (!confirm('請再次確認：真的要清空全部資料並重新開始嗎？')) return;
       localStorage.removeItem('cinna_wallet_v5');
       appData = createInitialDefaultData();
       expandedEntryIds.clear();
@@ -2137,13 +2104,12 @@
 
     function downloadFullBackup() {
       markBackupNow();
-      const jsonStr = JSON.stringify(appData, null, 2);
-      const blob = new Blob([jsonStr], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       const prefix = appData.profile.userName || '記帳本';
       a.href = url;
-      a.download = `${prefix}_完整備份_${new Date().toISOString().split('T')[0]}.json`;
+      a.download = `${prefix}_完整備份_${formatLocalDate(new Date())}.json`;
       a.click();
       URL.revokeObjectURL(url);
     }
@@ -2155,10 +2121,7 @@
       reader.onload = function(e) {
         try {
           const parsed = JSON.parse(e.target.result);
-          if (!parsed.ledgers || !parsed.entries) {
-            alert('這不是有效的記帳本備份檔喔！');
-            return;
-          }
+          if (!parsed.ledgers || !parsed.entries) { alert('這不是有效的記帳本備份檔喔！'); return; }
           if (confirm('匯入備份檔將會覆蓋目前的資料，確定要還原嗎？')) {
             appData = parsed;
             if (!appData.wallets) appData.wallets = createInitialDefaultData().wallets;
@@ -2176,25 +2139,18 @@
 
     function copySyncCode() {
       markBackupNow();
-      const jsonStr = JSON.stringify(appData);
-      const code = btoa(unescape(encodeURIComponent(jsonStr)));
+      const code = btoa(unescape(encodeURIComponent(JSON.stringify(appData))));
       navigator.clipboard.writeText(code).then(() => {
         alert('已複製全部備份碼！請貼到 LINE 記事本或備忘錄保存，換手機時點「貼上備份碼還原」即可。');
-      }).catch(() => {
-        prompt('請手動全選並複製以下備份碼：', code);
-      });
+      }).catch(() => prompt('請手動全選並複製以下備份碼：', code));
     }
 
     function restoreFromSyncCode() {
       const code = prompt('請貼上你之前保存的備份碼：');
       if (!code || !code.trim()) return;
       try {
-        const jsonStr = decodeURIComponent(escape(atob(code.trim())));
-        const parsed = JSON.parse(jsonStr);
-        if (!parsed.ledgers || !parsed.entries) {
-          alert('備份碼格式不正確！');
-          return;
-        }
+        const parsed = JSON.parse(decodeURIComponent(escape(atob(code.trim()))));
+        if (!parsed.ledgers || !parsed.entries) { alert('備份碼格式不正確！'); return; }
         appData = parsed;
         if (!appData.wallets) appData.wallets = createInitialDefaultData().wallets;
         if (!appData.profile) appData.profile = { userName: '', lastBackup: '' };
@@ -2220,20 +2176,15 @@
         <div>
           <div class="text-[10px] font-bold text-[#A8948C] bg-[#F2EAE4]/70 px-2 py-0.5 rounded-md mb-1.5">${groupName}</div>
           <div class="grid grid-cols-4 gap-1.5">
-            ${items.map(item => {
-              const selected = item.key === currentKey;
-              return `
-                <button type="button" onclick="pickIcon('${item.key}')" class="flex flex-col items-center p-1.5 rounded-2xl border transition ${
-                  selected ? 'bg-[#EBF0F7] border-[#9FB6D4]' : 'bg-[#FFFDFB] border-[#E2D5CE]'
-                }">
-                  <div class="w-7 h-7">${item.svg}</div>
-                  <span class="text-[10px] text-[#8C766E] mt-0.5 truncate w-full text-center">${item.label}</span>
-                </button>
-              `;
-            }).join('')}
+            ${items.map(item => `
+              <button type="button" onclick="pickIcon('${item.key}')" class="flex flex-col items-center p-1.5 rounded-2xl border transition ${
+                item.key === currentKey ? 'bg-[#EBF0F7] border-[#9FB6D4]' : 'bg-[#FFFDFB] border-[#E2D5CE]'
+              }">
+                <div class="w-7 h-7">${item.svg}</div>
+                <span class="text-[10px] text-[#8C766E] mt-0.5 truncate w-full text-center">${item.label}</span>
+              </button>`).join('')}
           </div>
-        </div>
-      `).join('');
+        </div>`).join('');
     }
 
     function pickIcon(key) {
@@ -2264,8 +2215,7 @@
             <span class="w-4 h-4 inline-block">${getCatIconSvg(cat.iconKey)}</span>
             <span>${escapeHtml(cat.name)}</span>
             <button type="button" onclick="removeCategory('${type}', ${idx})" class="text-[#C48B98] hover:text-[#9E5B6B] ml-0.5">✕</button>
-          </span>
-        `).join('');
+          </span>`).join('');
       });
     }
 
@@ -2302,7 +2252,7 @@
       ledgerEntries.forEach(row => {
         const signedAmount = row.type === 'income' ? Number(row.amount) : -Number(row.amount);
         runningBalance += signedAmount;
-        const typeText = row.type === 'income' ? '收入' : '支出';
+        const typeText = row.type === 'income' ? '收入' : (row.type === 'transfer' ? '轉帳' : '支出');
         const wallet = findWalletById(row.walletId);
         const walletName = wallet ? wallet.name : '';
         const noteText = row.note !== undefined ? row.note : (row.item || '');
@@ -2319,6 +2269,8 @@
       a.click();
       URL.revokeObjectURL(url);
     }
+
+    // --- 鍵盤與快捷操作 ---
     let keypadBuffer = '';
 
     function syncAmountFromKeypad(valStr) {
@@ -2328,61 +2280,50 @@
       if (displayEl) displayEl.textContent = keypadBuffer || '0';
       if (amountInput) amountInput.value = keypadBuffer ? Number(keypadBuffer) : '';
     }
-    
+
     function keypadPress(ch) {
       if (ch === '.' && keypadBuffer.includes('.')) return;
       syncAmountFromKeypad((keypadBuffer || '') + ch);
     }
-    
+
     function keypadBackspace() {
       syncAmountFromKeypad(keypadBuffer.slice(0, -1));
     }
-    
+
     function toggleDetailDrawer() {
       const drawer = document.getElementById('detailDrawer');
       if (drawer) drawer.classList.toggle('hidden');
     }
-    
+
     function populateEntryLedgers(defaultLedgerId) {
       const sel = document.getElementById('entryLedgerId');
-      if (!sel || typeof state === 'undefined' || !Array.isArray(state.ledgers)) return;
-      sel.innerHTML = state.ledgers
-        .map((l) => `<option value="${l.id}">${l.name}</option>`)
-        .join('');
-      sel.value = defaultLedgerId || state.currentLedgerId || '';
+      if (!sel || !Array.isArray(appData.ledgers)) return;
+      sel.innerHTML = appData.ledgers.map(l => `<option value="${l.id}">${escapeHtml(l.name)}</option>`).join('');
+      sel.value = defaultLedgerId || appData.activeLedgerId || appData.ledgers[0].id;
     }
-    
-    function cycleEntryLedgerQuick() {
-      const sel = document.getElementById('entryLedgerId');
-      if (!sel || !sel.options.length) return;
-      sel.selectedIndex = (sel.selectedIndex + 1) % sel.options.length;
-    }
-    
+
     function cycleEntryDateQuick() {
       const dateInput = document.getElementById('entryDate');
-      const btn = document.getElementById('quickDateBtn');
+      const dateVisEl = document.getElementById('entryDateVisible');
       if (!dateInput) return;
-      const fmt = (d) => d.toISOString().slice(0, 10);
-      const todayStr = fmt(new Date());
-      const yesterdayStr = fmt(new Date(Date.now() - 86400000));
-    
-      if (dateInput.value === todayStr) {
-        dateInput.value = yesterdayStr;
-        if (btn) btn.textContent = '昨天';
-      } else {
-        dateInput.value = todayStr;
-        if (btn) btn.textContent = '今天';
-      }
+      const todayStr = formatLocalDate(new Date());
+      const y = new Date();
+      y.setDate(y.getDate() - 1);
+      const yesterdayStr = formatLocalDate(y);
+      const nextDate = dateInput.value === todayStr ? yesterdayStr : todayStr;
+      dateInput.value = nextDate;
+      if (dateVisEl) dateVisEl.value = nextDate;
+      updateQuickDateLabel(nextDate);
     }
-    
+
     function submitEntryFromToolbar() {
       const form = document.getElementById('entryForm');
       if (form && typeof form.requestSubmit === 'function') form.requestSubmit();
     }
-    
+
     function applyTransferBalance(fromId, toId, amount, fee = 0) {
-      const fromAcc = typeof findWalletById === 'function' ? findWalletById(fromId) : null;
-      const toAcc = typeof findWalletById === 'function' ? findWalletById(toId) : null;
+      const fromAcc = findWalletById(fromId);
+      const toAcc = findWalletById(toId);
       const amt = Number(amount);
       const feeNum = Number(fee) || 0;
       if (!fromAcc || !toAcc || fromId === toId || !(amt > 0)) return false;
@@ -2390,35 +2331,15 @@
       toAcc.balance = Number(toAcc.balance) + amt;
       return true;
     }
+
     function populateTransferWallets() {
       const fromSel = document.getElementById('transferFromId');
       const toSel = document.getElementById('transferToId');
-      const wallets = (typeof state !== 'undefined' && Array.isArray(state.wallets))
-        ? state.wallets
-        : (typeof walletsData !== 'undefined' && Array.isArray(walletsData) ? walletsData : []);
-      if (!fromSel || !toSel || !wallets.length) return;
-    
-      const opts = wallets.map(w => `<option value="${w.id}">${w.name}</option>`).join('');
+      if (!fromSel || !toSel || !appData.wallets.length) return;
+      const opts = appData.wallets.map(w => `<option value="${w.id}">${escapeHtml(w.name)}</option>`).join('');
       fromSel.innerHTML = opts;
       toSel.innerHTML = opts;
-      if (wallets.length > 1) toSel.selectedIndex = 1;
-    }
-    
-    function openWalletPickerInModal() {
-      const drawer = document.getElementById('detailDrawer');
-      if (drawer) drawer.classList.remove('hidden');
-    }
-    
-    function cycleOrPickWallet() {
-      const wallets = (typeof state !== 'undefined' && Array.isArray(state.wallets)) ? state.wallets : [];
-      const walletInput = document.getElementById('entryWalletId');
-      const btn = document.getElementById('quickWalletBtn');
-      if (!wallets.length || !walletInput) return;
-    
-      const idx = wallets.findIndex(w => String(w.id) === String(walletInput.value));
-      const next = wallets[(idx + 1) % wallets.length];
-      walletInput.value = next.id;
-      if (btn) btn.textContent = `${next.name}(${next.currency || 'TWD'})`;
+      if (appData.wallets.length > 1) toSel.selectedIndex = 1;
     }
 
     renderAll();
