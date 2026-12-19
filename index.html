@@ -51,8 +51,8 @@
       background: #FFFFFF;
       color: #5D708A;
       font-weight: 700;
-      font-size: 1.05rem;
-      padding: 0.65rem 0;
+      font-size: 1.1rem;
+      padding: 0.75rem 0;
       border-radius: 0.9rem;
       border: 1px solid #DCE5F2;
       transition: transform 0.08s ease;
@@ -262,66 +262,66 @@
     </div>
   </nav>
 
-  <!-- ==================== 彈窗 1：新增 / 編輯收支 ==================== -->
-  <div id="entryModal" class="fixed inset-0 bg-[#7A655E]/35 backdrop-blur-xs hidden items-end sm:items-center justify-center z-50">
-    <div class="bg-[#FFFDFB] w-full max-w-md rounded-t-3xl sm:rounded-3xl border-[1.5px] border-[#E2D5CE] shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+  <!-- ==================== 彈窗 1：滿版新增 / 編輯收支 ==================== -->
+  <div id="entryModal" class="fixed inset-0 bg-[#FAF5F0] hidden z-50">
+    <div class="bg-[#FFFDFB] w-screen h-dvh max-w-none rounded-none flex flex-col overflow-hidden">
 
       <!-- 1. 頂部列 -->
-      <div class="flex items-center justify-between px-4 py-2.5 bg-[#EBF0F7]/70 border-b border-[#E2D5CE]">
-        <button type="button" onclick="closeEntryModal()" class="w-8 h-8 rounded-full bg-white/80 text-[#7A655E] font-bold text-sm">✕</button>
+      <div class="flex items-center justify-between px-4 py-3 bg-[#EBF0F7]/85 border-b border-[#E2D5CE] shrink-0">
+        <button type="button" onclick="closeEntryModal()" class="w-9 h-9 rounded-full bg-white/90 text-[#7A655E] font-bold text-sm border border-[#D4DFED]">✕</button>
 
-        <div class="inline-flex bg-white/90 p-0.5 rounded-full border border-[#D4DFED]">
-          <button type="button" id="btnTypeExpense" onclick="setEntryType('expense')" class="px-3.5 py-1 rounded-full text-xs font-bold transition">支出</button>
-          <button type="button" id="btnTypeIncome" onclick="setEntryType('income')" class="px-3.5 py-1 rounded-full text-xs font-bold transition">收入</button>
-          <button type="button" id="btnTypeTransfer" onclick="setEntryType('transfer')" class="px-3.5 py-1 rounded-full text-xs font-bold transition">轉帳</button>
+        <div class="inline-flex bg-white/95 p-0.5 rounded-full border border-[#D4DFED]">
+          <button type="button" id="btnTypeExpense" onclick="setEntryType('expense')" class="px-4 py-1.5 rounded-full text-xs font-bold transition">支出</button>
+          <button type="button" id="btnTypeIncome" onclick="setEntryType('income')" class="px-4 py-1.5 rounded-full text-xs font-bold transition">收入</button>
+          <button type="button" id="btnTypeTransfer" onclick="setEntryType('transfer')" class="px-4 py-1.5 rounded-full text-xs font-bold transition">轉帳</button>
         </div>
 
-        <button type="button" onclick="submitEntryFromToolbar()" class="w-8 h-8 rounded-full bg-[#7E8FA6] text-white font-bold text-sm">✓</button>
+        <button type="button" onclick="submitEntryFromToolbar()" class="w-9 h-9 rounded-full bg-[#7E8FA6] text-white font-bold text-sm">✓</button>
       </div>
 
       <!-- 2. 中段（可捲動：帳本、類別/轉帳、迷你月曆、店家＋明細、備註） -->
-      <div class="p-3 overflow-y-auto flex-1 space-y-2.5">
-        <div class="flex items-center justify-between gap-2 bg-[#FAF5F0] px-3 py-1.5 rounded-2xl border border-[#E2D5CE]">
-          <span id="modalTitle" class="text-[11px] font-bold text-[#9A857D] shrink-0">帳本</span>
-          <select id="entryLedgerId" class="bg-white text-xs font-bold text-[#7A655E] px-2.5 py-1 rounded-xl border border-[#E2D5CE] flex-1"></select>
-          <button type="button" id="btnDeleteEntryInModal" onclick="deleteEntryFromModal()" class="hidden text-[11px] font-bold text-[#C97B8E] px-2 py-1 rounded-lg bg-[#F9EAEF]">刪除</button>
+      <div class="p-4 overflow-y-auto flex-1 space-y-3 max-w-2xl w-full mx-auto">
+        <div class="flex items-center justify-between gap-2 bg-[#FAF5F0] px-3.5 py-2 rounded-2xl border border-[#E2D5CE]">
+          <span id="modalTitle" class="text-xs font-bold text-[#9A857D] shrink-0">帳本</span>
+          <select id="entryLedgerId" class="bg-white text-xs font-bold text-[#7A655E] px-3 py-1.5 rounded-xl border border-[#E2D5CE] flex-1"></select>
+          <button type="button" id="btnDeleteEntryInModal" onclick="deleteEntryFromModal()" class="hidden text-xs font-bold text-[#C97B8E] px-2.5 py-1.5 rounded-lg bg-[#F9EAEF]">刪除</button>
         </div>
 
         <!-- 一般收支：類別網格 -->
         <div id="categorySection">
-          <div id="categoryChips" class="grid grid-cols-4 gap-1.5"></div>
+          <div id="categoryChips" class="grid grid-cols-4 gap-2"></div>
         </div>
 
         <!-- 轉帳模式 -->
-        <div id="transferSection" class="hidden space-y-2 bg-[#FAF5F0] p-3 rounded-2xl border border-[#E2D5CE]">
-          <div class="grid grid-cols-2 gap-2">
+        <div id="transferSection" class="hidden space-y-2.5 bg-[#FAF5F0] p-3.5 rounded-2xl border border-[#E2D5CE]">
+          <div class="grid grid-cols-2 gap-2.5">
             <div>
-              <label class="block text-[11px] font-bold text-[#B37E8B] mb-1">轉出帳戶（扣款）</label>
-              <select id="transferFromId" class="kawaii-input w-full text-xs font-bold px-2.5 py-2 rounded-xl"></select>
+              <label class="block text-xs font-bold text-[#B37E8B] mb-1">轉出帳戶（扣款）</label>
+              <select id="transferFromId" class="kawaii-input w-full text-xs font-bold px-3 py-2.5 rounded-xl"></select>
             </div>
             <div>
-              <label class="block text-[11px] font-bold text-[#7D9468] mb-1">轉入帳戶（入帳）</label>
-              <select id="transferToId" class="kawaii-input w-full text-xs font-bold px-2.5 py-2 rounded-xl"></select>
+              <label class="block text-xs font-bold text-[#7D9468] mb-1">轉入帳戶（入帳）</label>
+              <select id="transferToId" class="kawaii-input w-full text-xs font-bold px-3 py-2.5 rounded-xl"></select>
             </div>
           </div>
           <div class="flex items-center gap-2">
-            <span class="text-[11px] font-bold text-[#8C766E] shrink-0">手續費</span>
-            <input type="number" id="transferFee" min="0" step="1" value="0" class="kawaii-input w-full text-xs font-bold px-2.5 py-1.5 rounded-xl" />
+            <span class="text-xs font-bold text-[#8C766E] shrink-0">手續費</span>
+            <input type="number" id="transferFee" min="0" step="1" value="0" class="kawaii-input w-full text-xs font-bold px-3 py-2 rounded-xl" />
           </div>
         </div>
 
         <!-- 內嵌同風格迷你月曆 -->
-        <div id="inlineCalendarBox" class="bg-[#FAF5F0] border-[1.5px] border-[#E2D5CE] rounded-2xl p-2 space-y-1">
+        <div id="inlineCalendarBox" class="bg-[#FAF5F0] border-[1.5px] border-[#E2D5CE] rounded-2xl p-3 space-y-1.5">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold text-[#7A655E]">日期</span>
             <div class="flex items-center gap-1.5">
               <button type="button" onclick="shiftInlineCalendar(-1)" class="w-7 h-7 rounded-xl bg-white border border-[#E2D5CE] text-xs font-bold text-[#7A655E] hover:bg-[#EBF0F7]">‹</button>
-              <span id="inlineCalMonthLabel" class="text-xs font-bold text-[#7A655E] min-w-[78px] text-center">2026年12月</span>
+              <span id="inlineCalMonthLabel" class="text-xs font-bold text-[#7A655E] min-w-[84px] text-center">2026年12月</span>
               <button type="button" onclick="shiftInlineCalendar(1)" class="w-7 h-7 rounded-xl bg-white border border-[#E2D5CE] text-xs font-bold text-[#7A655E] hover:bg-[#EBF0F7]">›</button>
             </div>
           </div>
 
-          <div class="grid grid-cols-7 text-center text-[10px] font-bold text-[#9A857D] pb-1 border-b border-dashed border-[#E2D5CE]">
+          <div class="grid grid-cols-7 text-center text-[11px] font-bold text-[#9A857D] pb-1 border-b border-dashed border-[#E2D5CE]">
             <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
           </div>
 
@@ -340,19 +340,19 @@
             oninput="handleStoreInput()"
             onfocus="hideKeypadPanel(); handleStoreInput()"
             onblur="hideStoreSuggestionsDelayed()"
-            class="kawaii-input flex-1 text-xs font-medium px-3 py-2 rounded-xl"
+            class="kawaii-input flex-1 text-sm font-medium px-3.5 py-2.5 rounded-xl"
           />
           <button
             type="button"
             id="btnOpenProductsModal"
             onclick="hideKeypadPanel(); openProductsModal()"
-            class="shrink-0 px-2.5 py-2 rounded-xl bg-[#EBF0F7] border border-[#C3D1E6] text-[#5D708A] text-xs font-bold"
+            class="shrink-0 px-3 py-2.5 rounded-xl bg-[#EBF0F7] border border-[#C3D1E6] text-[#5D708A] text-xs font-bold"
           >
             ＋ 明細
           </button>
           <div
             id="storeSuggestionsBox"
-            class="hidden absolute left-0 right-24 bottom-full mb-1 bg-[#FFFDFB] border border-[#E2D5CE] rounded-xl shadow-lg z-30 max-h-36 overflow-y-auto divide-y divide-[#F2EAE4]"
+            class="hidden absolute left-0 right-24 bottom-full mb-1 bg-[#FFFDFB] border border-[#E2D5CE] rounded-xl shadow-lg z-30 max-h-44 overflow-y-auto divide-y divide-[#F2EAE4]"
           ></div>
         </div>
 
@@ -364,43 +364,45 @@
             placeholder="備註"
             autocomplete="off"
             onfocus="hideKeypadPanel()"
-            class="kawaii-input w-full text-xs font-medium px-3 py-2 rounded-xl"
+            class="kawaii-input w-full text-sm font-medium px-3.5 py-2.5 rounded-xl"
           />
         </div>
       </div>
 
       <!-- 3. 底部：錢包金額列 + 可收合數字鍵盤 -->
-      <div class="bg-[#EBF0F7] border-t border-[#D4DFED] p-3 space-y-2 shrink-0">
-        <div class="flex items-center justify-between gap-2 bg-white px-3 py-2 rounded-2xl border border-[#D4DFED]">
-          <button type="button" id="quickWalletBtn" onclick="openWalletPickerInModal()" class="shrink-0 text-xs font-bold text-[#5D708A] bg-[#EBF0F7] px-3 py-1.5 rounded-full">
-            錢包
-          </button>
-          <div class="flex items-center justify-end gap-1 flex-1 min-w-0">
-            <span class="text-xs font-bold text-[#8C9BB0]">NT$</span>
-            <input type="text" id="keypadAmountInput" inputmode="decimal" placeholder="0"
-              onfocus="showKeypadPanel()"
-              oninput="syncAmountFromKeypad(this.value)"
-              class="w-full text-right text-xl font-bold text-[#5D708A] bg-transparent focus:outline-none" />
-            <span id="keypadAmountDisplay" class="hidden">0</span>
+      <div class="bg-[#EBF0F7] border-t border-[#D4DFED] p-3.5 space-y-2 shrink-0">
+        <div class="max-w-2xl w-full mx-auto space-y-2">
+          <div class="flex items-center justify-between gap-2 bg-white px-3.5 py-2.5 rounded-2xl border border-[#D4DFED]">
+            <button type="button" id="quickWalletBtn" onclick="openWalletPickerInModal()" class="shrink-0 text-xs font-bold text-[#5D708A] bg-[#EBF0F7] px-3.5 py-1.5 rounded-full">
+              錢包
+            </button>
+            <div class="flex items-center justify-end gap-1 flex-1 min-w-0">
+              <span class="text-xs font-bold text-[#8C9BB0]">NT$</span>
+              <input type="text" id="keypadAmountInput" inputmode="decimal" placeholder="0"
+                onfocus="showKeypadPanel()"
+                oninput="syncAmountFromKeypad(this.value)"
+                class="w-full text-right text-xl font-bold text-[#5D708A] bg-transparent focus:outline-none" />
+              <span id="keypadAmountDisplay" class="hidden">0</span>
+            </div>
+            <button type="button" id="btnToggleKeypad" onclick="toggleKeypadPanel()" class="shrink-0 text-xs font-bold text-[#5D708A] bg-[#FAF5F0] border border-[#E2D5CE] px-3 py-1.5 rounded-xl">
+              鍵盤
+            </button>
           </div>
-          <button type="button" id="btnToggleKeypad" onclick="toggleKeypadPanel()" class="shrink-0 text-xs font-bold text-[#5D708A] bg-[#FAF5F0] border border-[#E2D5CE] px-2.5 py-1.5 rounded-xl">
-            鍵盤
-          </button>
-        </div>
 
-        <div id="keypadPanel" class="hidden grid grid-cols-3 gap-1.5">
-          <button type="button" onclick="keypadPress('7')" class="keypad-btn">7</button>
-          <button type="button" onclick="keypadPress('8')" class="keypad-btn">8</button>
-          <button type="button" onclick="keypadPress('9')" class="keypad-btn">9</button>
-          <button type="button" onclick="keypadPress('4')" class="keypad-btn">4</button>
-          <button type="button" onclick="keypadPress('5')" class="keypad-btn">5</button>
-          <button type="button" onclick="keypadPress('6')" class="keypad-btn">6</button>
-          <button type="button" onclick="keypadPress('1')" class="keypad-btn">1</button>
-          <button type="button" onclick="keypadPress('2')" class="keypad-btn">2</button>
-          <button type="button" onclick="keypadPress('3')" class="keypad-btn">3</button>
-          <button type="button" onclick="keypadPress('.')" class="keypad-btn">.</button>
-          <button type="button" onclick="keypadPress('0')" class="keypad-btn">0</button>
-          <button type="button" onclick="keypadBackspace()" class="keypad-btn bg-[#F9EAEF] text-[#B36B7C]">⌫</button>
+          <div id="keypadPanel" class="hidden grid grid-cols-3 gap-2">
+            <button type="button" onclick="keypadPress('7')" class="keypad-btn">7</button>
+            <button type="button" onclick="keypadPress('8')" class="keypad-btn">8</button>
+            <button type="button" onclick="keypadPress('9')" class="keypad-btn">9</button>
+            <button type="button" onclick="keypadPress('4')" class="keypad-btn">4</button>
+            <button type="button" onclick="keypadPress('5')" class="keypad-btn">5</button>
+            <button type="button" onclick="keypadPress('6')" class="keypad-btn">6</button>
+            <button type="button" onclick="keypadPress('1')" class="keypad-btn">1</button>
+            <button type="button" onclick="keypadPress('2')" class="keypad-btn">2</button>
+            <button type="button" onclick="keypadPress('3')" class="keypad-btn">3</button>
+            <button type="button" onclick="keypadPress('.')" class="keypad-btn">.</button>
+            <button type="button" onclick="keypadPress('0')" class="keypad-btn">0</button>
+            <button type="button" onclick="keypadBackspace()" class="keypad-btn bg-[#F9EAEF] text-[#B36B7C]">⌫</button>
+          </div>
         </div>
       </div>
 
@@ -1093,10 +1095,10 @@
       if (!btn) return;
       if (currentProductList.length > 0) {
         btn.textContent = `明細 (${currentProductList.length}項)`;
-        btn.className = 'shrink-0 px-2.5 py-2 rounded-xl bg-[#F5E5B8]/80 border border-[#DFC786] text-[#7A655E] text-xs font-bold transition active:scale-95';
+        btn.className = 'shrink-0 px-3 py-2.5 rounded-xl bg-[#F5E5B8]/80 border border-[#DFC786] text-[#7A655E] text-xs font-bold transition active:scale-95';
       } else {
         btn.textContent = '＋ 明細';
-        btn.className = 'shrink-0 px-2.5 py-2 rounded-xl bg-[#EBF0F7] hover:bg-[#DCE5F2] border border-[#C3D1E6] text-[#5D708A] text-xs font-bold transition active:scale-95';
+        btn.className = 'shrink-0 px-3 py-2.5 rounded-xl bg-[#EBF0F7] hover:bg-[#DCE5F2] border border-[#C3D1E6] text-[#5D708A] text-xs font-bold transition active:scale-95';
       }
     }
 
@@ -1850,8 +1852,8 @@
       document.getElementById('expenseStoreGroup')?.classList.toggle('hidden', type !== 'expense');
       document.getElementById('storeSuggestionsBox')?.classList.add('hidden');
 
-      const activeCls = 'px-3.5 py-1 rounded-full text-xs font-bold bg-[#7A655E] text-white transition';
-      const idleCls = 'px-3.5 py-1 rounded-full text-xs font-bold text-[#7A655E] transition';
+      const activeCls = 'px-4 py-1.5 rounded-full text-xs font-bold bg-[#7A655E] text-white transition';
+      const idleCls = 'px-4 py-1.5 rounded-full text-xs font-bold text-[#7A655E] transition';
       document.getElementById('btnTypeExpense').className = type === 'expense' ? activeCls : idleCls;
       document.getElementById('btnTypeIncome').className = type === 'income' ? activeCls : idleCls;
       document.getElementById('btnTypeTransfer').className = type === 'transfer' ? activeCls : idleCls;
@@ -1913,7 +1915,7 @@
       chipsEl.innerHTML = list.map(cat => {
         const isSelected = cat.name === activeCat;
         return `
-          <button type="button" onclick="selectCategory('${escapeHtml(cat.name)}')" class="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1.5 rounded-full border transition ${
+          <button type="button" onclick="selectCategory('${escapeHtml(cat.name)}')" class="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-2 rounded-full border transition ${
             isSelected
               ? (type === 'expense' ? 'bg-[#F9EAEF] border-[#E5BEC7] text-[#7A655E]' : 'bg-[#F5E5B8]/65 border-[#DFC786] text-[#7A655E]')
               : 'bg-[#FAF5F0] border-[#E2D5CE] text-[#9A857D] hover:bg-white'
@@ -1985,7 +1987,7 @@
 
       for (let i = firstDay - 1; i >= 0; i--) {
         const dayNum = prevMonthDays - i;
-        cells.push(`<div class="py-1 text-[11px] text-[#C7B9B2] select-none">${dayNum}</div>`);
+        cells.push(`<div class="py-1.5 text-[11px] text-[#C7B9B2] select-none">${dayNum}</div>`);
       }
 
       for (let d = 1; d <= daysInMonth; d++) {
@@ -1995,7 +1997,7 @@
           ? 'bg-[#7E8FA6] text-white font-bold shadow-2xs'
           : 'bg-white text-[#7A655E] font-medium border border-[#EFE6E0] hover:bg-[#EBF0F7]';
         cells.push(`
-          <button type="button" onclick="selectInlineCalendarDate('${iso}')" class="py-1 rounded-xl transition ${cls}">
+          <button type="button" onclick="selectInlineCalendarDate('${iso}')" class="py-1.5 rounded-xl transition ${cls}">
             ${d}
           </button>
         `);
@@ -2004,7 +2006,7 @@
       const remainder = cells.length % 7;
       if (remainder !== 0) {
         for (let n = 1; n <= 7 - remainder; n++) {
-          cells.push(`<div class="py-1 text-[11px] text-[#C7B9B2] select-none">${n}</div>`);
+          cells.push(`<div class="py-1.5 text-[11px] text-[#C7B9B2] select-none">${n}</div>`);
         }
       }
 
