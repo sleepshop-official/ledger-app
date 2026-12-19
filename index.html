@@ -2273,6 +2273,77 @@
       a.click();
       URL.revokeObjectURL(url);
     }
+    let keypadBuffer = '';
+
+    function syncAmountFromKeypad(valStr) {
+      keypadBuffer = String(valStr || '').replace(/^0+(?=\d)/, '');
+      const displayEl = document.getElementById('keypadAmountDisplay');
+      const amountInput = document.getElementById('entryAmount');
+      if (displayEl) displayEl.textContent = keypadBuffer || '0';
+      if (amountInput) amountInput.value = keypadBuffer ? Number(keypadBuffer) : '';
+    }
+    
+    function keypadPress(ch) {
+      if (ch === '.' && keypadBuffer.includes('.')) return;
+      syncAmountFromKeypad((keypadBuffer || '') + ch);
+    }
+    
+    function keypadBackspace() {
+      syncAmountFromKeypad(keypadBuffer.slice(0, -1));
+    }
+    
+    function toggleDetailDrawer() {
+      const drawer = document.getElementById('detailDrawer');
+      if (drawer) drawer.classList.toggle('hidden');
+    }
+    
+    function populateEntryLedgers(defaultLedgerId) {
+      const sel = document.getElementById('entryLedgerId');
+      if (!sel || typeof state === 'undefined' || !Array.isArray(state.ledgers)) return;
+      sel.innerHTML = state.ledgers
+        .map((l) => `<option value="${l.id}">${l.name}</option>`)
+        .join('');
+      sel.value = defaultLedgerId || state.currentLedgerId || '';
+    }
+    
+    function cycleEntryLedgerQuick() {
+      const sel = document.getElementById('entryLedgerId');
+      if (!sel || !sel.options.length) return;
+      sel.selectedIndex = (sel.selectedIndex + 1) % sel.options.length;
+    }
+    
+    function cycleEntryDateQuick() {
+      const dateInput = document.getElementById('entryDate');
+      const btn = document.getElementById('quickDateBtn');
+      if (!dateInput) return;
+      const fmt = (d) => d.toISOString().slice(0, 10);
+      const todayStr = fmt(new Date());
+      const yesterdayStr = fmt(new Date(Date.now() - 86400000));
+    
+      if (dateInput.value === todayStr) {
+        dateInput.value = yesterdayStr;
+        if (btn) btn.textContent = '昨天';
+      } else {
+        dateInput.value = todayStr;
+        if (btn) btn.textContent = '今天';
+      }
+    }
+    
+    function submitEntryFromToolbar() {
+      const form = document.getElementById('entryForm');
+      if (form && typeof form.requestSubmit === 'function') form.requestSubmit();
+    }
+    
+    function applyTransferBalance(fromId, toId, amount, fee = 0) {
+      const fromAcc = typeof findWalletById === 'function' ? findWalletById(fromId) : null;
+      const toAcc = typeof findWalletById === 'function' ? findWalletById(toId) : null;
+      const amt = Number(amount);
+      const feeNum = Number(fee) || 0;
+      if (!fromAcc || !toAcc || fromId === toId || !(amt > 0)) return false;
+      fromAcc.balance = Number(fromAcc.balance) - amt - feeNum;
+      toAcc.balance = Number(toAcc.balance) + amt;
+      return true;
+    }
 
     renderAll();
   </script>
