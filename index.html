@@ -1826,27 +1826,38 @@
 
     // --- 記一筆帳 ---
     function setEntryType(type, selectedCat = null) {
-      document.getElementById('entryType').value = type;
+      const typeInput = document.getElementById('entryType');
+      if (typeInput) typeInput.value = type;
+    
+      const isTransfer = type === 'transfer';
       const btnExp = document.getElementById('btnTypeExpense');
       const btnInc = document.getElementById('btnTypeIncome');
+      const btnTrf = document.getElementById('btnTypeTransfer');
       const expenseStoreGroup = document.getElementById('expenseStoreGroup');
+      const categorySection = document.getElementById('categorySection');
+      const transferSection = document.getElementById('transferSection');
+      const labelWallet = document.getElementById('labelWalletSelect');
       const boxEl = document.getElementById('storeSuggestionsBox');
-
+    
       if (boxEl) boxEl.classList.add('hidden');
-
-      if (type === 'expense') {
-        btnExp.className = 'py-2 rounded-xl font-bold text-sm bg-[#F2D5DC] text-[#7A655E] border border-[#E5BEC7] transition';
-        btnInc.className = 'py-2 rounded-xl font-bold text-sm text-[#9A857D] transition';
-        document.getElementById('labelWalletSelect').textContent = '選擇付款錢包（自動扣款）';
-        expenseStoreGroup.classList.remove('hidden');
-      } else {
-        btnInc.className = 'py-2 rounded-xl font-bold text-sm bg-[#F5E5B8] text-[#7A655E] border border-[#E6D198] transition';
-        btnExp.className = 'py-2 rounded-xl font-bold text-sm text-[#9A857D] transition';
-        document.getElementById('labelWalletSelect').textContent = '選擇入帳錢包（自動增加餘額）';
-        expenseStoreGroup.classList.add('hidden');
+      if (categorySection) categorySection.classList.toggle('hidden', isTransfer);
+      if (transferSection) transferSection.classList.toggle('hidden', !isTransfer);
+      if (expenseStoreGroup) expenseStoreGroup.classList.toggle('hidden', type !== 'expense');
+    
+      const activeCls = 'px-3.5 py-1 rounded-full text-xs font-bold bg-[#7A655E] text-white transition';
+      const idleCls = 'px-3.5 py-1 rounded-full text-xs font-bold text-[#7A655E] transition';
+      if (btnExp) btnExp.className = type === 'expense' ? activeCls : idleCls;
+      if (btnInc) btnInc.className = type === 'income' ? activeCls : idleCls;
+      if (btnTrf) btnTrf.className = type === 'transfer' ? activeCls : idleCls;
+    
+      if (labelWallet) {
+        labelWallet.textContent =
+          type === 'income' ? '選擇入帳錢包（自動增加餘額）' : '選擇付款錢包（自動扣款）';
       }
-
-      renderCategoryChips(type, selectedCat);
+    
+      if (!isTransfer && typeof renderCategoryChips === 'function') {
+        renderCategoryChips(type, selectedCat);
+      }
     }
 
     function renderEntryWalletChips(selectedWalletId = null) {
