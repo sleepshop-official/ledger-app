@@ -2344,6 +2344,36 @@
       toAcc.balance = Number(toAcc.balance) + amt;
       return true;
     }
+    function populateTransferWallets() {
+      const fromSel = document.getElementById('transferFromId');
+      const toSel = document.getElementById('transferToId');
+      const wallets = (typeof state !== 'undefined' && Array.isArray(state.wallets))
+        ? state.wallets
+        : (typeof walletsData !== 'undefined' && Array.isArray(walletsData) ? walletsData : []);
+      if (!fromSel || !toSel || !wallets.length) return;
+    
+      const opts = wallets.map(w => `<option value="${w.id}">${w.name}</option>`).join('');
+      fromSel.innerHTML = opts;
+      toSel.innerHTML = opts;
+      if (wallets.length > 1) toSel.selectedIndex = 1;
+    }
+    
+    function openWalletPickerInModal() {
+      const drawer = document.getElementById('detailDrawer');
+      if (drawer) drawer.classList.remove('hidden');
+    }
+    
+    function cycleOrPickWallet() {
+      const wallets = (typeof state !== 'undefined' && Array.isArray(state.wallets)) ? state.wallets : [];
+      const walletInput = document.getElementById('entryWalletId');
+      const btn = document.getElementById('quickWalletBtn');
+      if (!wallets.length || !walletInput) return;
+    
+      const idx = wallets.findIndex(w => String(w.id) === String(walletInput.value));
+      const next = wallets[(idx + 1) % wallets.length];
+      walletInput.value = next.id;
+      if (btn) btn.textContent = `${next.name}(${next.currency || 'TWD'})`;
+    }
 
     renderAll();
   </script>
