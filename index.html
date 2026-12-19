@@ -328,18 +328,6 @@
           </div>
           <input type="text" id="entryNote" placeholder="備註（選填）" class="kawaii-input w-full text-xs font-medium px-3 py-2 rounded-xl" />
         </div>
-
-          <div id="expenseStoreGroup" class="relative flex gap-2 items-center">
-            <input type="text" id="entryStore" placeholder="店家" autocomplete="off"
-              oninput="handleStoreInput()" onfocus="handleStoreInput()" onblur="hideStoreSuggestionsDelayed()"
-              class="kawaii-input flex-1 text-xs font-medium px-3 py-2 rounded-xl" />
-            <button type="button" id="btnOpenProductsModal" onclick="openProductsModal()" class="shrink-0 px-2.5 py-2 rounded-xl bg-[#EBF0F7] border border-[#C3D1E6] text-[#5D708A] text-xs font-bold">
-              ＋ 商品明細
-            </button>
-            <div id="storeSuggestionsBox" class="hidden absolute left-0 right-24 top-full mt-1 bg-[#FFFDFB] border border-[#E2D5CE] rounded-xl shadow-lg z-20 max-h-36 overflow-y-auto divide-y divide-[#F2EAE4]"></div>
-          </div>
-          <input type="text" id="entryNote" placeholder="備註（選填）" class="kawaii-input w-full text-xs font-medium px-3 py-2 rounded-xl" />
-        </div>
       </div>
 
       <!-- 3. 底部：錢包按鈕 + 直接輸入金額 -->
@@ -357,6 +345,17 @@
           </div>
         </div>
       </div>
+
+      <form id="entryForm" onsubmit="handleEntrySubmit(event)" class="hidden">
+        <input type="hidden" id="editId" />
+        <input type="hidden" id="entryType" value="expense" />
+        <input type="hidden" id="entryWalletId" />
+        <input type="hidden" id="entryCategory" />
+        <input type="date" id="entryDate" />
+        <input type="number" id="entryAmount" />
+      </form>
+    </div>
+  </div>
 
         <div class="grid grid-cols-3 gap-1.5 text-[11px] font-bold">
           <button type="button" onclick="openWalletPickerInModal()" class="py-1.5 rounded-xl bg-white/90 text-[#7A655E] border border-[#DCE5F2]">錢包</button>
