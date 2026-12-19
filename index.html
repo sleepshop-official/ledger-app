@@ -320,7 +320,19 @@
               <button type="button" onclick="shiftInlineCalendar(1)" class="w-7 h-7 rounded-xl bg-white border border-[#E2D5CE] text-xs font-bold text-[#7A655E] hover:bg-[#EBF0F7]">›</button>
             </div>
           </div>
-          <!-- 店家 + 商品明細（補回） -->
+
+          <div class="grid grid-cols-7 text-center text-[10px] font-bold text-[#9A857D] pb-1 border-b border-dashed border-[#E2D5CE]">
+            <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+          </div>
+
+          <div id="inlineCalendarGrid" class="grid grid-cols-7 gap-1 text-center text-xs"></div>
+
+          <!-- 保留隱藏 date input 供表單與舊函式相容 -->
+          <input type="date" id="entryDateVisible" onchange="syncDateFromVisible(this.value)" class="hidden" />
+        </div>
+      </div>
+
+      <!-- 店家 + 商品明細（補回） -->
         <div id="expenseStoreGroup" class="relative flex gap-2 items-center">
           <input
             type="text"
@@ -345,17 +357,6 @@
             class="hidden absolute left-0 right-24 top-full mt-1 bg-[#FFFDFB] border border-[#E2D5CE] rounded-xl shadow-lg z-20 max-h-36 overflow-y-auto divide-y divide-[#F2EAE4]"
           ></div>
         </div>
-
-          <div class="grid grid-cols-7 text-center text-[10px] font-bold text-[#9A857D] pb-1 border-b border-dashed border-[#E2D5CE]">
-            <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
-          </div>
-
-          <div id="inlineCalendarGrid" class="grid grid-cols-7 gap-1 text-center text-xs"></div>
-
-          <!-- 保留隱藏 date input 供表單與舊函式相容 -->
-          <input type="date" id="entryDateVisible" onchange="syncDateFromVisible(this.value)" class="hidden" />
-        </div>
-      </div>
 
       <!-- 3. 底部：錢包金額列 + 原本的數字鍵盤（全部關在 modal 內） -->
       <div class="bg-[#EBF0F7] border-t border-[#D4DFED] p-3 space-y-2">
