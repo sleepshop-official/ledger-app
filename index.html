@@ -1772,8 +1772,8 @@
       const isTransfer = type === 'transfer';
       document.getElementById('categorySection').classList.toggle('hidden', isTransfer);
       document.getElementById('transferSection').classList.toggle('hidden', !isTransfer);
-      document.getElementById('expenseStoreGroup').classList.toggle('hidden', type !== 'expense');
-      document.getElementById('storeSuggestionsBox').classList.add('hidden');
+      document.getElementById('expenseStoreGroup')?.classList.toggle('hidden', type !== 'expense');
+      document.getElementById('storeSuggestionsBox')?.classList.add('hidden');
 
       const activeCls = 'px-3.5 py-1 rounded-full text-xs font-bold bg-[#7A655E] text-white transition';
       const idleCls = 'px-3.5 py-1 rounded-full text-xs font-bold text-[#7A655E] transition';
