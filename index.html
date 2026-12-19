@@ -320,6 +320,31 @@
               <button type="button" onclick="shiftInlineCalendar(1)" class="w-7 h-7 rounded-xl bg-white border border-[#E2D5CE] text-xs font-bold text-[#7A655E] hover:bg-[#EBF0F7]">›</button>
             </div>
           </div>
+          <!-- 店家 + 商品明細（補回） -->
+        <div id="expenseStoreGroup" class="relative flex gap-2 items-center">
+          <input
+            type="text"
+            id="entryStore"
+            placeholder="店家"
+            autocomplete="off"
+            oninput="handleStoreInput()"
+            onfocus="handleStoreInput()"
+            onblur="hideStoreSuggestionsDelayed()"
+            class="kawaii-input flex-1 text-xs font-medium px-3 py-2 rounded-xl"
+          />
+          <button
+            type="button"
+            id="btnOpenProductsModal"
+            onclick="openProductsModal()"
+            class="shrink-0 px-2.5 py-2 rounded-xl bg-[#EBF0F7] border border-[#C3D1E6] text-[#5D708A] text-xs font-bold"
+          >
+            ＋ 明細
+          </button>
+          <div
+            id="storeSuggestionsBox"
+            class="hidden absolute left-0 right-24 top-full mt-1 bg-[#FFFDFB] border border-[#E2D5CE] rounded-xl shadow-lg z-20 max-h-36 overflow-y-auto divide-y divide-[#F2EAE4]"
+          ></div>
+        </div>
 
           <div class="grid grid-cols-7 text-center text-[10px] font-bold text-[#9A857D] pb-1 border-b border-dashed border-[#E2D5CE]">
             <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
@@ -1910,7 +1935,7 @@
       // 上月補齊
       for (let i = firstDay - 1; i >= 0; i--) {
         const dayNum = prevMonthDays - i;
-        cells.push(`<div class="py-1.5 text-[11px] text-[#C7B9B2] select-none">${dayNum}</div>`);
+        cells.push(`<div class="py-1 text-[11px] text-[#C7B9B2] select-none">${dayNum}</div>`);
       }
 
       // 當月日期
