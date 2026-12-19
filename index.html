@@ -365,7 +365,7 @@
           </button>
           <div class="flex items-center justify-end gap-1 flex-1 min-w-0">
             <span class="text-xs font-bold text-[#8C9BB0]">NT$</span>
-            <input type="number" id="keypadAmountInput" min="0" step="any" placeholder="0"
+            <input type="text" id="keypadAmountInput" inputmode="decimal" placeholder="0"
               oninput="syncAmountFromKeypad(this.value)"
               class="w-full text-right text-xl font-bold text-[#5D708A] bg-transparent focus:outline-none" />
             <span id="keypadAmountDisplay" class="hidden">0</span>
@@ -1062,7 +1062,15 @@
 
     let keypadBuffer = '';
     function syncAmountFromKeypad(valStr) {
-      keypadBuffer = String(valStr || '').replace(/^0+(?=\d)/, '');
+      let cleaned = String(valStr || '').replace(/[^0-9.]/g, '');
+      const firstDot = cleaned.indexOf('.');
+      if (firstDot !== -1) {
+        cleaned = cleaned.slice(0, firstDot + 1) + cleaned.slice(firstDot + 1).replace(/\./g, '');
+      }
+      cleaned = cleaned.replace(/^0+(?=\d)/, '');
+      if (cleaned.startsWith('.')) cleaned = '0' + cleaned;
+
+      keypadBuffer = cleaned;
       const displayEl = document.getElementById('keypadAmountDisplay');
       const keypadInput = document.getElementById('keypadAmountInput');
       const amountInput = document.getElementById('entryAmount');
