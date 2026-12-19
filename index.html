@@ -253,105 +253,115 @@
   </nav>
 
   <!-- ==================== 彈窗 1：新增 / 編輯收支 ==================== -->
-  <div id="entryModal" class="fixed inset-0 bg-[#7A655E]/35 backdrop-blur-xs hidden items-center justify-center z-50 px-4">
-    <div class="kawaii-card w-full max-w-sm rounded-3xl p-5 max-h-[90vh] overflow-y-auto">
-      <div class="flex justify-between items-center mb-3">
-        <h2 id="modalTitle" class="text-lg font-bold text-[#7A655E]">新增一筆帳</h2>
-        <button onclick="closeEntryModal()" class="w-7 h-7 rounded-full bg-[#F9EAEF] border border-[#E2D5CE] text-[#8C766E] font-bold text-sm flex items-center justify-center">✕</button>
+  <div id="entryModal" class="fixed inset-0 bg-[#7A655E]/35 backdrop-blur-xs hidden items-end sm:items-center justify-center z-50">
+  <div class="bg-[#FFFDFB] w-full max-w-md rounded-t-3xl sm:rounded-3xl border-[1.5px] border-[#E2D5CE] shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+
+    <!-- 1. 頂部列：關閉 / 支出·收入·轉帳 / 儲存 -->
+    <div class="flex items-center justify-between px-4 py-2.5 bg-[#EBF0F7]/70 border-b border-[#E2D5CE]">
+      <button type="button" onclick="closeEntryModal()" class="w-8 h-8 rounded-full bg-white/80 text-[#7A655E] font-bold text-sm">✕</button>
+
+      <div class="inline-flex bg-white/90 p-0.5 rounded-full border border-[#D4DFED]">
+        <button type="button" id="btnTypeExpense" onclick="setEntryType('expense')" class="px-3.5 py-1 rounded-full text-xs font-bold transition">支出</button>
+        <button type="button" id="btnTypeIncome" onclick="setEntryType('income')" class="px-3.5 py-1 rounded-full text-xs font-bold transition">收入</button>
+        <button type="button" id="btnTypeTransfer" onclick="setEntryType('transfer')" class="px-3.5 py-1 rounded-full text-xs font-bold transition">轉帳</button>
       </div>
 
-      <!-- 支出 / 收入 切換 -->
-      <div class="grid grid-cols-2 gap-2 p-1 bg-[#FAF5F0] border border-[#E2D5CE] rounded-2xl mb-3.5">
-        <button type="button" id="btnTypeExpense" onclick="setEntryType('expense')" class="py-2 rounded-xl font-bold text-sm transition">
-          支出
-        </button>
-        <button type="button" id="btnTypeIncome" onclick="setEntryType('income')" class="py-2 rounded-xl font-bold text-sm transition">
-          收入
-        </button>
-      </div>
-
-      <form id="entryForm" onsubmit="handleEntrySubmit(event)" class="space-y-3">
-        <input type="hidden" id="editId" />
-        <input type="hidden" id="entryType" value="expense" />
-
-        <!-- 付款 / 入帳錢包選擇 -->
-        <div>
-          <div class="flex items-center justify-between mb-1.5">
-            <label id="labelWalletSelect" class="text-xs font-bold text-[#6E8099]">選擇付款錢包（自動扣款）</label>
-            <button type="button" onclick="closeEntryModal(); switchMainTab('wallet'); openNewWalletTypeModal();" class="text-[11px] font-bold text-[#7E8FA6] hover:underline">
-              ＋ 新增錢包
-            </button>
-          </div>
-          <div id="entryWalletChips" class="flex flex-wrap gap-1.5"></div>
-          <input type="hidden" id="entryWalletId" required />
-        </div>
-
-        <!-- 類別選擇 -->
-        <div>
-          <div class="flex items-center justify-between mb-1.5">
-            <label class="text-xs font-bold text-[#8C766E]">選擇類別</label>
-            <button type="button" onclick="openCategoryManager()" class="text-[11px] font-bold text-[#B37E8B] hover:underline">
-              ＋ 自訂類別
-            </button>
-          </div>
-          <div id="categoryChips" class="flex flex-wrap gap-1.5"></div>
-          <input type="hidden" id="entryCategory" required />
-        </div>
-
-        <!-- 1. 日期 -->
-        <div>
-          <label class="block text-xs font-bold text-[#8C766E] mb-1">日期</label>
-          <input type="date" id="entryDate" required class="kawaii-input w-full font-medium px-3 py-2 rounded-2xl" />
-        </div>
-
-        <!-- 2. 店家＋右側彈窗商品明細按鈕（僅支出顯示） -->
-        <div id="expenseStoreGroup" class="relative">
-          <label class="block text-xs font-bold text-[#8C766E] mb-1">店家</label>
-          <div class="flex gap-2 items-center">
-            <div class="relative flex-1">
-              <input
-                type="text"
-                id="entryStore"
-                autocomplete="off"
-                oninput="handleStoreInput()"
-                onfocus="handleStoreInput()"
-                onblur="hideStoreSuggestionsDelayed()"
-                class="kawaii-input w-full font-medium px-3 py-2 rounded-2xl"
-              />
-              <div id="storeSuggestionsBox" class="hidden absolute left-0 right-0 mt-1 bg-[#FFFDFB] border-[1.5px] border-[#CFD8E6] rounded-2xl shadow-lg z-30 max-h-40 overflow-y-auto divide-y divide-[#F2EAE4]"></div>
-            </div>
-
-            <button
-              type="button"
-              id="btnOpenProductsModal"
-              onclick="openProductsModal()"
-              class="shrink-0 px-3 py-2 rounded-2xl bg-[#EBF0F7] hover:bg-[#DCE5F2] border border-[#C3D1E6] text-[#5D708A] text-xs font-bold transition active:scale-95"
-            >
-              ＋ 商品明細
-            </button>
-          </div>
-        </div>
-
-        <!-- 3. 備註 -->
-        <div>
-          <label class="block text-xs font-bold text-[#8C766E] mb-1">備註</label>
-          <input type="text" id="entryNote" class="kawaii-input w-full font-medium px-3 py-2 rounded-2xl" />
-        </div>
-
-        <!-- 4. 金額 -->
-        <div>
-          <label class="block text-xs font-bold text-[#8C766E] mb-1">金額 (NT$)</label>
-          <input type="number" id="entryAmount" min="1" step="1" required class="kawaii-input w-full font-bold text-lg px-3 py-2 rounded-2xl" />
-        </div>
-
-        <div class="flex gap-2 pt-2">
-          <button type="button" id="btnDeleteEntryInModal" onclick="deleteEntryFromModal()" class="hidden px-4 py-2.5 rounded-2xl bg-[#F9EAEF] border border-[#E5BEC7] text-[#C97B8E] font-bold text-sm">刪除</button>
-          <button type="button" onclick="closeEntryModal()" class="flex-1 py-2.5 rounded-2xl bg-[#FAF5F0] border border-[#E2D5CE] text-[#8C766E] font-bold text-sm">取消</button>
-          <button type="submit" class="flex-1 py-2.5 rounded-2xl bg-[#CFD8E6] border border-[#B3C1D6] text-[#6E5B54] font-bold text-sm shadow-xs">儲存紀錄</button>
-        </div>
-      </form>
+      <button type="button" onclick="submitEntryFromToolbar()" class="w-8 h-8 rounded-full bg-[#7E8FA6] text-white font-bold text-sm">✓</button>
     </div>
+
+    <!-- 2. 中段：帳本防呆條 + 類別網格（或轉帳帳戶對） -->
+    <div class="p-3 overflow-y-auto flex-1 space-y-2.5">
+      <div class="flex items-center justify-between gap-2 bg-[#FAF5F0] px-3 py-1.5 rounded-2xl border border-[#E2D5CE]">
+        <span class="text-[11px] font-bold text-[#9A857D] shrink-0">記到帳本</span>
+        <select id="entryLedgerId" class="bg-white text-xs font-bold text-[#7A655E] px-2.5 py-1 rounded-xl border border-[#E2D5CE] flex-1"></select>
+      </div>
+
+      <!-- 一般收支：大格類別 -->
+      <div id="categorySection">
+        <div id="categoryChips" class="grid grid-cols-4 gap-1.5"></div>
+      </div>
+
+      <!-- 轉帳模式：轉出 -> 轉入 -->
+      <div id="transferSection" class="hidden space-y-2 bg-[#FAF5F0] p-3 rounded-2xl border border-[#E2D5CE]">
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[11px] font-bold text-[#B37E8B] mb-1">轉出帳戶（扣款）</label>
+            <select id="transferFromId" class="kawaii-input w-full text-xs font-bold px-2.5 py-2 rounded-xl"></select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-[#7D9468] mb-1">轉入帳戶（入帳）</label>
+            <select id="transferToId" class="kawaii-input w-full text-xs font-bold px-2.5 py-2 rounded-xl"></select>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-[11px] font-bold text-[#8C766E] shrink-0">手續費</span>
+          <input type="number" id="transferFee" min="0" step="1" value="0" class="kawaii-input w-full text-xs font-bold px-2.5 py-1.5 rounded-xl" />
+        </div>
+      </div>
+
+      <!-- 預設收合的明細抽屜（店家 / 商品明細 / 備註） -->
+      <div id="detailDrawer" class="hidden space-y-2 bg-[#FAF5F0] p-3 rounded-2xl border border-[#E2D5CE]">
+        <div id="expenseStoreGroup" class="flex gap-2 items-center">
+          <input type="text" id="entryStore" placeholder="店家" autocomplete="off"
+            oninput="handleStoreInput()" onfocus="handleStoreInput()" onblur="hideStoreSuggestionsDelayed()"
+            class="kawaii-input flex-1 text-xs font-medium px-3 py-2 rounded-xl" />
+          <button type="button" onclick="openProductsModal()" class="shrink-0 px-2.5 py-2 rounded-xl bg-[#EBF0F7] border border-[#C3D1E6] text-[#5D708A] text-xs font-bold">
+            ＋ 商品明細
+          </button>
+        </div>
+        <input type="text" id="entryNote" placeholder="備註（選填）" class="kawaii-input w-full text-xs font-medium px-3 py-2 rounded-xl" />
+      </div>
+    </div>
+
+    <!-- 3. 底部：金額顯示列 + 功能快捷鍵 + 精簡數字鍵盤（無計算機運算鍵） -->
+    <div class="bg-[#EBF0F7] border-t border-[#D4DFED] p-2.5 space-y-2">
+      <!-- 金額與目前錢包 -->
+      <div class="flex items-center justify-between bg-white px-3.5 py-2 rounded-2xl border border-[#D4DFED]">
+        <button type="button" id="quickWalletBtn" onclick="cycleOrPickWallet()" class="text-xs font-bold text-[#5D708A] bg-[#EBF0F7] px-2.5 py-1 rounded-full">
+          現金(TWD)
+        </button>
+        <div class="text-right">
+          <span class="text-[11px] text-[#8C9BB0] mr-1">NT$</span>
+          <span id="keypadAmountDisplay" class="text-xl font-bold text-[#5D708A]">0</span>
+        </div>
+      </div>
+
+      <!-- 快捷功能列（取代計算機上方符號鍵） -->
+      <div class="grid grid-cols-4 gap-1.5 text-[11px] font-bold">
+        <button type="button" onclick="cycleEntryLedgerQuick()" class="py-1.5 rounded-xl bg-white/90 text-[#7A655E] border border-[#DCE5F2]">改帳本</button>
+        <button type="button" onclick="openWalletPickerInModal()" class="py-1.5 rounded-xl bg-white/90 text-[#7A655E] border border-[#DCE5F2]">選錢包</button>
+        <button type="button" onclick="cycleEntryDateQuick()" id="quickDateBtn" class="py-1.5 rounded-xl bg-white/90 text-[#7A655E] border border-[#DCE5F2]">今天</button>
+        <button type="button" onclick="toggleDetailDrawer()" class="py-1.5 rounded-xl bg-white/90 text-[#5D708A] border border-[#C3D1E6]">明細</button>
+      </div>
+
+      <!-- 精簡數字鍵盤（僅 0-9、.、⌫） -->
+      <div class="grid grid-cols-3 gap-1.5">
+        <button type="button" onclick="keypadPress('7')" class="keypad-btn">7</button>
+        <button type="button" onclick="keypadPress('8')" class="keypad-btn">8</button>
+        <button type="button" onclick="keypadPress('9')" class="keypad-btn">9</button>
+        <button type="button" onclick="keypadPress('4')" class="keypad-btn">4</button>
+        <button type="button" onclick="keypadPress('5')" class="keypad-btn">5</button>
+        <button type="button" onclick="keypadPress('6')" class="keypad-btn">6</button>
+        <button type="button" onclick="keypadPress('1')" class="keypad-btn">1</button>
+        <button type="button" onclick="keypadPress('2')" class="keypad-btn">2</button>
+        <button type="button" onclick="keypadPress('3')" class="keypad-btn">3</button>
+        <button type="button" onclick="keypadPress('.')" class="keypad-btn">.</button>
+        <button type="button" onclick="keypadPress('0')" class="keypad-btn">0</button>
+        <button type="button" onclick="keypadBackspace()" class="keypad-btn bg-[#F9EAEF] text-[#B36B7C]">⌫</button>
+      </div>
+    </div>
+
+    <!-- 隱藏欄位相容既有提交邏輯 -->
+    <form id="entryForm" onsubmit="handleEntrySubmit(event)" class="hidden">
+      <input type="hidden" id="editId" />
+      <input type="hidden" id="entryType" value="expense" />
+      <input type="hidden" id="entryWalletId" />
+      <input type="hidden" id="entryCategory" />
+      <input type="date" id="entryDate" />
+      <input type="number" id="entryAmount" />
+    </form>
   </div>
+</div>
 
   <!-- ==================== 彈窗 1B：填寫商品明細視窗（z-[70] 確保浮在新增一筆帳最前方） ==================== -->
   <div id="productsModal" class="fixed inset-0 bg-[#5E4D47]/45 backdrop-blur-xs hidden items-center justify-center z-[70] px-4">
