@@ -310,14 +310,24 @@
           </div>
         </div>
 
-        <!-- 明細抽屜（日曆日期 + 店家 + 商品明細 + 備註） -->
-        <div id="detailDrawer" class="hidden space-y-2 bg-[#FAF5F0] p-3 rounded-2xl border border-[#E2D5CE]">
+        <!-- 明細抽屜（日曆日期 + 店家 + 明細 + 備註） -->
+        <div id="detailDrawer" class="space-y-2 bg-[#FAF5F0] p-3 rounded-2xl border border-[#E2D5CE]">
           <div class="flex items-center gap-2">
             <span class="text-[11px] font-bold text-[#8C766E] shrink-0">日期</span>
             <input type="date" id="entryDateVisible" onchange="syncDateFromVisible(this.value)" class="kawaii-input bg-white flex-1 text-xs font-bold px-2.5 py-1.5 rounded-xl" />
-            <button type="button" onclick="setDateOffset(0)" class="text-[11px] font-bold px-2 py-1.5 rounded-xl bg-[#EBF0F7] text-[#5D708A]">今天</button>
-            <button type="button" onclick="setDateOffset(-1)" class="text-[11px] font-bold px-2 py-1.5 rounded-xl bg-[#EBF0F7] text-[#5D708A]">昨天</button>
           </div>
+
+          <div id="expenseStoreGroup" class="relative flex gap-2 items-center">
+            <input type="text" id="entryStore" placeholder="店家" autocomplete="off"
+              oninput="handleStoreInput()" onfocus="handleStoreInput()" onblur="hideStoreSuggestionsDelayed()"
+              class="kawaii-input flex-1 text-xs font-medium px-3 py-2 rounded-xl" />
+            <button type="button" id="btnOpenProductsModal" onclick="openProductsModal()" class="shrink-0 px-2.5 py-2 rounded-xl bg-[#EBF0F7] border border-[#C3D1E6] text-[#5D708A] text-xs font-bold">
+              ＋ 明細
+            </button>
+            <div id="storeSuggestionsBox" class="hidden absolute left-0 right-24 top-full mt-1 bg-[#FFFDFB] border border-[#E2D5CE] rounded-xl shadow-lg z-20 max-h-36 overflow-y-auto divide-y divide-[#F2EAE4]"></div>
+          </div>
+          <input type="text" id="entryNote" placeholder="備註（選填）" class="kawaii-input w-full text-xs font-medium px-3 py-2 rounded-xl" />
+        </div>
 
           <div id="expenseStoreGroup" class="relative flex gap-2 items-center">
             <input type="text" id="entryStore" placeholder="店家" autocomplete="off"
@@ -332,17 +342,21 @@
         </div>
       </div>
 
-      <!-- 3. 底部：金額顯示列 + 快捷鍵（無「改帳本」） + 數字鍵盤 -->
-      <div class="bg-[#EBF0F7] border-t border-[#D4DFED] p-2.5 space-y-2">
-        <div class="flex items-center justify-between bg-white px-3.5 py-2 rounded-2xl border border-[#D4DFED]">
-          <button type="button" id="quickWalletBtn" onclick="openWalletPickerInModal()" class="text-xs font-bold text-[#5D708A] bg-[#EBF0F7] px-3 py-1 rounded-full">
+      <!-- 3. 底部：錢包按鈕 + 直接輸入金額 -->
+      <div class="bg-[#EBF0F7] border-t border-[#D4DFED] p-3">
+        <div class="flex items-center justify-between gap-3 bg-white px-3.5 py-2.5 rounded-2xl border border-[#D4DFED]">
+          <button type="button" id="quickWalletBtn" onclick="openWalletPickerInModal()" class="shrink-0 text-xs font-bold text-[#5D708A] bg-[#EBF0F7] px-3 py-1.5 rounded-full">
             錢包
           </button>
-          <div class="text-right">
-            <span class="text-[11px] text-[#8C9BB0] mr-1">NT$</span>
-            <span id="keypadAmountDisplay" class="text-xl font-bold text-[#5D708A]">0</span>
+          <div class="flex items-center justify-end gap-1 flex-1 min-w-0">
+            <span class="text-xs font-bold text-[#8C9BB0]">NT$</span>
+            <input type="number" id="keypadAmountInput" min="0" step="any" placeholder="0"
+              oninput="syncAmountFromKeypad(this.value)"
+              class="w-full text-right text-xl font-bold text-[#5D708A] bg-transparent focus:outline-none" />
+            <span id="keypadAmountDisplay" class="hidden">0</span>
           </div>
         </div>
+      </div>
 
         <div class="grid grid-cols-3 gap-1.5 text-[11px] font-bold">
           <button type="button" onclick="openWalletPickerInModal()" class="py-1.5 rounded-xl bg-white/90 text-[#7A655E] border border-[#DCE5F2]">錢包</button>
@@ -1028,12 +1042,22 @@
       const btn = document.getElementById('btnOpenProductsModal');
       if (!btn) return;
       if (currentProductList.length > 0) {
-        btn.textContent = `商品 (${currentProductList.length}項)`;
+        btn.textContent = `明細 (${currentProductList.length}項)`;
         btn.className = 'shrink-0 px-2.5 py-2 rounded-xl bg-[#F5E5B8]/80 border border-[#DFC786] text-[#7A655E] text-xs font-bold transition active:scale-95';
       } else {
-        btn.textContent = '＋ 商品明細';
+        btn.textContent = '＋ 明細';
         btn.className = 'shrink-0 px-2.5 py-2 rounded-xl bg-[#EBF0F7] hover:bg-[#DCE5F2] border border-[#C3D1E6] text-[#5D708A] text-xs font-bold transition active:scale-95';
       }
+    }
+
+    function syncAmountFromKeypad(valStr) {
+      keypadBuffer = String(valStr || '').replace(/^0+(?=\d)/, '');
+      const displayEl = document.getElementById('keypadAmountDisplay');
+      const keypadInput = document.getElementById('keypadAmountInput');
+      const amountInput = document.getElementById('entryAmount');
+      if (displayEl) displayEl.textContent = keypadBuffer || '0';
+      if (keypadInput && keypadInput.value !== keypadBuffer) keypadInput.value = keypadBuffer;
+      if (amountInput) amountInput.value = keypadBuffer ? Number(keypadBuffer) : '';
     }
 
     function openProductsModal() {
