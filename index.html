@@ -311,7 +311,7 @@
         </div>
 
         <!-- 內嵌同風格迷你月曆（無今天/昨天、無原生彈窗） -->
-        <div id="inlineCalendarBox" class="bg-[#FAF5F0] border-[1.5px] border-[#E2D5CE] rounded-2xl p-2.5 space-y-2">
+        <div id="inlineCalendarBox" class="bg-[#FAF5F0] border-[1.5px] border-[#E2D5CE] rounded-2xl p-2 space-y-1">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold text-[#7A655E]">日期</span>
             <div class="flex items-center gap-1.5">
@@ -1947,7 +1947,7 @@
           ? 'bg-[#7E8FA6] text-white font-bold shadow-2xs'
           : 'bg-white text-[#7A655E] font-medium border border-[#EFE6E0] hover:bg-[#EBF0F7]';
         cells.push(`
-          <button type="button" onclick="selectInlineCalendarDate('${iso}')" class="py-1.5 rounded-xl transition ${cls}">
+          <button type="button" onclick="selectInlineCalendarDate('${iso}')" class="py-1 rounded-xl transition ${cls}">
             ${d}
           </button>
         `);
@@ -1957,7 +1957,7 @@
       const remainder = cells.length % 7;
       if (remainder !== 0) {
         for (let n = 1; n <= 7 - remainder; n++) {
-          cells.push(`<div class="py-1.5 text-[11px] text-[#C7B9B2] select-none">${n}</div>`);
+          cells.push(`<div class="py-1 text-[11px] text-[#C7B9B2] select-none">${n}</div>`);
         }
       }
 
