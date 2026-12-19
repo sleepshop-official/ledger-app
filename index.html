@@ -1945,6 +1945,7 @@
       document.getElementById('entryDate').value = str;
       document.getElementById('entryDateVisible').value = str;
       updateQuickDateLabel(str);
+      renderInlineCalendar(str);
     }
 
     function updateQuickDateLabel(dateStr) {
@@ -1980,6 +1981,7 @@
         editIdEl.value = target.id;
         dateEl.value = target.date;
         dateVisEl.value = target.date;
+        renderInlineCalendar(target.date);
         updateQuickDateLabel(target.date);
         storeEl.value = target.store || '';
         currentProductList = normalizeEntryProducts(target);
@@ -1999,6 +2001,7 @@
         editIdEl.value = '';
         dateEl.value = todayStr;
         dateVisEl.value = todayStr;
+        renderInlineCalendar(todayStr);
         updateQuickDateLabel(todayStr);
         storeEl.value = '';
         currentProductList = [];
