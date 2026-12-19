@@ -330,8 +330,8 @@
         </div>
       </div>
 
-      <!-- 3. 底部：錢包按鈕 + 直接輸入金額 -->
-      <div class="bg-[#EBF0F7] border-t border-[#D4DFED] p-3">
+     <!-- 3. 底部：錢包金額列 + 原本的數字鍵盤 -->
+      <div class="bg-[#EBF0F7] border-t border-[#D4DFED] p-3 space-y-2">
         <div class="flex items-center justify-between gap-3 bg-white px-3.5 py-2.5 rounded-2xl border border-[#D4DFED]">
           <button type="button" id="quickWalletBtn" onclick="openWalletPickerInModal()" class="shrink-0 text-xs font-bold text-[#5D708A] bg-[#EBF0F7] px-3 py-1.5 rounded-full">
             錢包
@@ -344,6 +344,22 @@
             <span id="keypadAmountDisplay" class="hidden">0</span>
           </div>
         </div>
+
+        <div class="grid grid-cols-3 gap-1.5">
+          <button type="button" onclick="keypadPress('7')" class="keypad-btn">7</button>
+          <button type="button" onclick="keypadPress('8')" class="keypad-btn">8</button>
+          <button type="button" onclick="keypadPress('9')" class="keypad-btn">9</button>
+          <button type="button" onclick="keypadPress('4')" class="keypad-btn">4</button>
+          <button type="button" onclick="keypadPress('5')" class="keypad-btn">5</button>
+          <button type="button" onclick="keypadPress('6')" class="keypad-btn">6</button>
+          <button type="button" onclick="keypadPress('1')" class="keypad-btn">1</button>
+          <button type="button" onclick="keypadPress('2')" class="keypad-btn">2</button>
+          <button type="button" onclick="keypadPress('3')" class="keypad-btn">3</button>
+          <button type="button" onclick="keypadPress('.')" class="keypad-btn">.</button>
+          <button type="button" onclick="keypadPress('0')" class="keypad-btn">0</button>
+          <button type="button" onclick="keypadBackspace()" class="keypad-btn bg-[#F9EAEF] text-[#B36B7C]">⌫</button>
+        </div>
+      </div>
       </div>
 
       <form id="entryForm" onsubmit="handleEntrySubmit(event)" class="hidden">
