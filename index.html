@@ -310,31 +310,25 @@
           </div>
         </div>
 
-        <!-- 內嵌日期框 + 明細區（單一組、無重複、無彈窗） -->
-        <div id="detailDrawer" class="space-y-2 bg-[#FAF5F0] p-3 rounded-2xl border-[1.5px] border-[#E2D5CE]">
-          <div class="flex items-center gap-1.5 bg-white p-1.5 rounded-xl border border-[#E2D5CE]">
-            <span class="text-[11px] font-bold text-[#8C766E] pl-1.5 shrink-0">日期</span>
-            <input
-              type="date"
-              id="entryDateVisible"
-              onchange="syncDateFromVisible(this.value)"
-              class="flex-1 min-w-0 bg-transparent text-xs font-bold text-[#7A655E] px-1.5 py-1 focus:outline-none"
-            />
-            <button type="button" onclick="setDateOffset(0)" class="shrink-0 text-[11px] font-bold px-2 py-1 rounded-lg bg-[#EBF0F7] text-[#5D708A] border border-[#C3D1E6]">今天</button>
-            <button type="button" onclick="setDateOffset(-1)" class="shrink-0 text-[11px] font-bold px-2 py-1 rounded-lg bg-[#FAF5F0] text-[#8C766E] border border-[#E2D5CE]">昨天</button>
+        <!-- 內嵌同風格迷你月曆（無今天/昨天、無原生彈窗） -->
+        <div id="inlineCalendarBox" class="bg-[#FAF5F0] border-[1.5px] border-[#E2D5CE] rounded-2xl p-2.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-[#7A655E]">日期</span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="shiftInlineCalendar(-1)" class="w-7 h-7 rounded-xl bg-white border border-[#E2D5CE] text-xs font-bold text-[#7A655E] hover:bg-[#EBF0F7]">‹</button>
+              <span id="inlineCalMonthLabel" class="text-xs font-bold text-[#7A655E] min-w-[78px] text-center">2026年12月</span>
+              <button type="button" onclick="shiftInlineCalendar(1)" class="w-7 h-7 rounded-xl bg-white border border-[#E2D5CE] text-xs font-bold text-[#7A655E] hover:bg-[#EBF0F7]">›</button>
+            </div>
           </div>
 
-          <div id="expenseStoreGroup" class="relative flex gap-2 items-center">
-            <input type="text" id="entryStore" placeholder="店家" autocomplete="off"
-              oninput="handleStoreInput()" onfocus="handleStoreInput()" onblur="hideStoreSuggestionsDelayed()"
-              class="kawaii-input flex-1 text-xs font-medium px-3 py-2 rounded-xl" />
-            <button type="button" id="btnOpenProductsModal" onclick="openProductsModal()" class="shrink-0 px-2.5 py-2 rounded-xl bg-[#EBF0F7] border border-[#C3D1E6] text-[#5D708A] text-xs font-bold">
-              ＋ 明細
-            </button>
-            <div id="storeSuggestionsBox" class="hidden absolute left-0 right-24 top-full mt-1 bg-[#FFFDFB] border border-[#E2D5CE] rounded-xl shadow-lg z-20 max-h-36 overflow-y-auto divide-y divide-[#F2EAE4]"></div>
+          <div class="grid grid-cols-7 text-center text-[10px] font-bold text-[#9A857D] pb-1 border-b border-dashed border-[#E2D5CE]">
+            <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
           </div>
 
-          <input type="text" id="entryNote" placeholder="備註（選填）" class="kawaii-input w-full text-xs font-medium px-3 py-2 rounded-xl" />
+          <div id="inlineCalendarGrid" class="grid grid-cols-7 gap-1 text-center text-xs"></div>
+
+          <!-- 保留隱藏 date input 供表單與舊函式相容 -->
+          <input type="date" id="entryDateVisible" onchange="syncDateFromVisible(this.value)" class="hidden" />
         </div>
       </div>
 
@@ -1865,10 +1859,83 @@
       return `${y}-${m}-${day}`;
     }
 
+    let inlineCalViewDate = new Date();
+
+    function parseDateParts(dateStr) {
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr || ''));
+      if (!m) return null;
+      return { y: Number(m[1]), mo: Number(m[2]), d: Number(m[3]) };
+    }
+
     function syncDateFromVisible(val) {
       if (!val) return;
-      document.getElementById('entryDate').value = val;
-      updateQuickDateLabel(val);
+      const entryDate = document.getElementById('entryDate');
+      const entryDateVisible = document.getElementById('entryDateVisible');
+      if (entryDate) entryDate.value = val;
+      if (entryDateVisible && entryDateVisible.value !== val) entryDateVisible.value = val;
+      const parts = parseDateParts(val);
+      if (parts) inlineCalViewDate = new Date(parts.y, parts.mo - 1, 1);
+      renderInlineCalendar(val);
+    }
+
+    function shiftInlineCalendar(offsetMonths) {
+      inlineCalViewDate = new Date(
+        inlineCalViewDate.getFullYear(),
+        inlineCalViewDate.getMonth() + offsetMonths,
+        1
+      );
+      const selected = document.getElementById('entryDate')?.value || formatLocalDate(new Date());
+      renderInlineCalendar(selected);
+    }
+
+    function selectInlineCalendarDate(dateStr) {
+      syncDateFromVisible(dateStr);
+    }
+
+    function renderInlineCalendar(selectedDateStr) {
+      const grid = document.getElementById('inlineCalendarGrid');
+      const label = document.getElementById('inlineCalMonthLabel');
+      if (!grid || !label) return;
+
+      const year = inlineCalViewDate.getFullYear();
+      const month = inlineCalViewDate.getMonth(); // 0-based
+      label.textContent = `${year}年${month + 1}月`;
+
+      const firstDay = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const prevMonthDays = new Date(year, month, 0).getDate();
+
+      const cells = [];
+
+      // 上月補齊
+      for (let i = firstDay - 1; i >= 0; i--) {
+        const dayNum = prevMonthDays - i;
+        cells.push(`<div class="py-1.5 text-[11px] text-[#C7B9B2] select-none">${dayNum}</div>`);
+      }
+
+      // 當月日期
+      for (let d = 1; d <= daysInMonth; d++) {
+        const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const isSelected = iso === selectedDateStr;
+        const cls = isSelected
+          ? 'bg-[#7E8FA6] text-white font-bold shadow-2xs'
+          : 'bg-white text-[#7A655E] font-medium border border-[#EFE6E0] hover:bg-[#EBF0F7]';
+        cells.push(`
+          <button type="button" onclick="selectInlineCalendarDate('${iso}')" class="py-1.5 rounded-xl transition ${cls}">
+            ${d}
+          </button>
+        `);
+      }
+
+      // 下月補齊到完整列
+      const remainder = cells.length % 7;
+      if (remainder !== 0) {
+        for (let n = 1; n <= 7 - remainder; n++) {
+          cells.push(`<div class="py-1.5 text-[11px] text-[#C7B9B2] select-none">${n}</div>`);
+        }
+      }
+
+      grid.innerHTML = cells.join('');
     }
 
     function setDateOffset(offsetDays) {
