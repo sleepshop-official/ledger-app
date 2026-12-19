@@ -1915,34 +1915,55 @@
 
     function openEntryModal(id = null) {
       const modal = document.getElementById('entryModal');
+      if (!modal) return;
+    
       const title = document.getElementById('modalTitle');
-      if (id) {
-        const target = appData.entries.find(e => e.id === id);
+      const delBtn = document.getElementById('btnDeleteEntryInModal');
+      const editIdEl = document.getElementById('editId');
+      const dateEl = document.getElementById('entryDate');
+      const storeEl = document.getElementById('entryStore');
+      const noteEl = document.getElementById('entryNote');
+      const amountEl = document.getElementById('entryAmount');
+    
+      if (id && typeof appData !== 'undefined' && Array.isArray(appData.entries)) {
+        const target = appData.entries.find((e) => e.id === id);
         if (!target) return;
-        title.textContent = '編輯紀錄';
-        document.getElementById('btnDeleteEntryInModal').classList.remove('hidden');
-        document.getElementById('editId').value = target.id;
-        document.getElementById('entryDate').value = target.date;
-        document.getElementById('entryStore').value = target.store || '';
-        currentProductList = normalizeEntryProducts(target);
-        updateProductBtnBadge();
-        document.getElementById('entryNote').value = target.note !== undefined ? target.note : (target.item || '');
-        document.getElementById('entryAmount').value = target.amount;
-        renderEntryWalletChips(target.walletId);
-        setEntryType(target.type || 'expense', target.category);
+        if (title) title.textContent = '編輯紀錄';
+        if (delBtn) delBtn.classList.remove('hidden');
+        if (editIdEl) editIdEl.value = target.id;
+        if (dateEl) dateEl.value = target.date;
+        if (storeEl) storeEl.value = target.store || '';
+        if (typeof normalizeEntryProducts === 'function') {
+          currentProductList = normalizeEntryProducts(target);
+        }
+        if (typeof updateProductBtnBadge === 'function') updateProductBtnBadge();
+        if (noteEl) noteEl.value = target.note !== undefined ? target.note : (target.item || '');
+        if (amountEl) amountEl.value = target.amount;
+        if (typeof syncAmountFromKeypad === 'function') syncAmountFromKeypad(String(target.amount || ''));
+        if (typeof renderEntryWalletChips === 'function') renderEntryWalletChips(target.walletId);
+        if (typeof setEntryType === 'function') setEntryType(target.type || 'expense', target.category);
       } else {
-        title.textContent = '新增一筆帳';
-        document.getElementById('btnDeleteEntryInModal').classList.add('hidden');
-        document.getElementById('editId').value = '';
-        document.getElementById('entryDate').value = new Date().toISOString().split('T')[0];
-        document.getElementById('entryStore').value = '';
-        currentProductList = [];
-        updateProductBtnBadge();
-        document.getElementById('entryNote').value = '';
-        document.getElementById('entryAmount').value = '';
-        renderEntryWalletChips();
-        setEntryType('expense');
+        if (title) title.textContent = '新增一筆帳';
+        if (delBtn) delBtn.classList.add('hidden');
+        if (editIdEl) editIdEl.value = '';
+        if (dateEl) dateEl.value = new Date().toISOString().split('T')[0];
+        if (storeEl) storeEl.value = '';
+        if (typeof currentProductList !== 'undefined') currentProductList = [];
+        if (typeof updateProductBtnBadge === 'function') updateProductBtnBadge();
+        if (noteEl) noteEl.value = '';
+        if (amountEl) amountEl.value = '';
+        if (typeof syncAmountFromKeypad === 'function') syncAmountFromKeypad('');
+        if (typeof renderEntryWalletChips === 'function') renderEntryWalletChips();
+        if (typeof setEntryType === 'function') setEntryType('expense');
       }
+    
+      if (typeof populateEntryLedgers === 'function') {
+        populateEntryLedgers(typeof currentLedgerId !== 'undefined' ? currentLedgerId : '');
+      }
+      if (typeof populateTransferWallets === 'function') {
+        populateTransferWallets();
+      }
+    
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     }
