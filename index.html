@@ -106,7 +106,7 @@
         <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-2.5">
           <div id="ledgerTabs" class="flex items-center gap-1.5"></div>
           <button onclick="createLedger()" class="shrink-0 bg-[#FFFDFB]/90 hover:bg-white text-[#8C766E] text-xs font-bold px-3 py-1.5 rounded-full border border-dashed border-[#B09C94] transition active:scale-95">
-            ＋ 新帳本
+            ＋ 帳本
           </button>
         </div>
 
@@ -279,7 +279,7 @@
         <button type="button" onclick="submitEntryFromToolbar()" class="w-8 h-8 rounded-full bg-[#7E8FA6] text-white font-bold text-sm">✓</button>
       </div>
 
-      <!-- 2. 中段（可捲動：帳本、類別/轉帳、迷你月曆、店家＋明細） -->
+      <!-- 2. 中段（可捲動：帳本、類別/轉帳、迷你月曆、店家＋明細、備註） -->
       <div class="p-3 overflow-y-auto flex-1 space-y-2.5">
         <div class="flex items-center justify-between gap-2 bg-[#FAF5F0] px-3 py-1.5 rounded-2xl border border-[#E2D5CE]">
           <span id="modalTitle" class="text-[11px] font-bold text-[#9A857D] shrink-0">帳本</span>
@@ -330,7 +330,7 @@
           <input type="date" id="entryDateVisible" onchange="syncDateFromVisible(this.value)" class="hidden" />
         </div>
 
-        <!-- 店家 + 商品明細（放在月曆卡片下方、中段捲動區內） -->
+        <!-- 店家 + 商品明細 -->
         <div id="expenseStoreGroup" class="relative flex gap-2 items-center">
           <input
             type="text"
@@ -354,6 +354,17 @@
             id="storeSuggestionsBox"
             class="hidden absolute left-0 right-24 top-full mt-1 bg-[#FFFDFB] border border-[#E2D5CE] rounded-xl shadow-lg z-20 max-h-36 overflow-y-auto divide-y divide-[#F2EAE4]"
           ></div>
+        </div>
+
+        <!-- 支出 / 收入 / 轉帳 備註 -->
+        <div id="entryNoteGroup">
+          <input
+            type="text"
+            id="entryNote"
+            placeholder="備註"
+            autocomplete="off"
+            class="kawaii-input w-full text-xs font-medium px-3 py-2 rounded-xl"
+          />
         </div>
       </div>
 
