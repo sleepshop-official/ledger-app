@@ -279,7 +279,7 @@
         <button type="button" onclick="submitEntryFromToolbar()" class="w-8 h-8 rounded-full bg-[#7E8FA6] text-white font-bold text-sm">✓</button>
       </div>
 
-      <!-- 2. 中段 -->
+      <!-- 2. 中段（可捲動：帳本、類別/轉帳、迷你月曆、店家＋明細） -->
       <div class="p-3 overflow-y-auto flex-1 space-y-2.5">
         <div class="flex items-center justify-between gap-2 bg-[#FAF5F0] px-3 py-1.5 rounded-2xl border border-[#E2D5CE]">
           <span id="modalTitle" class="text-[11px] font-bold text-[#9A857D] shrink-0">帳本</span>
@@ -310,7 +310,7 @@
           </div>
         </div>
 
-        <!-- 內嵌同風格迷你月曆（無今天/昨天、無原生彈窗） -->
+        <!-- 內嵌同風格迷你月曆 -->
         <div id="inlineCalendarBox" class="bg-[#FAF5F0] border-[1.5px] border-[#E2D5CE] rounded-2xl p-2 space-y-1">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold text-[#7A655E]">日期</span>
@@ -327,12 +327,10 @@
 
           <div id="inlineCalendarGrid" class="grid grid-cols-7 gap-1 text-center text-xs"></div>
 
-          <!-- 保留隱藏 date input 供表單與舊函式相容 -->
           <input type="date" id="entryDateVisible" onchange="syncDateFromVisible(this.value)" class="hidden" />
         </div>
-      </div>
 
-      <!-- 店家 + 商品明細（補回） -->
+        <!-- 店家 + 商品明細（放在月曆卡片下方、中段捲動區內） -->
         <div id="expenseStoreGroup" class="relative flex gap-2 items-center">
           <input
             type="text"
@@ -357,9 +355,10 @@
             class="hidden absolute left-0 right-24 top-full mt-1 bg-[#FFFDFB] border border-[#E2D5CE] rounded-xl shadow-lg z-20 max-h-36 overflow-y-auto divide-y divide-[#F2EAE4]"
           ></div>
         </div>
+      </div>
 
-      <!-- 3. 底部：錢包金額列 + 原本的數字鍵盤（全部關在 modal 內） -->
-      <div class="bg-[#EBF0F7] border-t border-[#D4DFED] p-3 space-y-2">
+      <!-- 3. 底部：錢包金額列 + 數字鍵盤 -->
+      <div class="bg-[#EBF0F7] border-t border-[#D4DFED] p-3 space-y-2 shrink-0">
         <div class="flex items-center justify-between gap-3 bg-white px-3.5 py-2.5 rounded-2xl border border-[#D4DFED]">
           <button type="button" id="quickWalletBtn" onclick="openWalletPickerInModal()" class="shrink-0 text-xs font-bold text-[#5D708A] bg-[#EBF0F7] px-3 py-1.5 rounded-full">
             錢包
@@ -1004,6 +1003,7 @@
     function handleStoreInput() {
       const inputEl = document.getElementById('entryStore');
       const boxEl = document.getElementById('storeSuggestionsBox');
+      if (!inputEl || !boxEl) return;
       const keyword = inputEl.value.trim().toLowerCase();
       const allStores = getUniqueStoreHistory();
 
@@ -1034,8 +1034,9 @@
 
     function selectStoreSuggestion(event, storeName) {
       event.preventDefault();
-      document.getElementById('entryStore').value = storeName;
-      document.getElementById('storeSuggestionsBox').classList.add('hidden');
+      const inputEl = document.getElementById('entryStore');
+      if (inputEl) inputEl.value = storeName;
+      document.getElementById('storeSuggestionsBox')?.classList.add('hidden');
     }
 
     function hideStoreSuggestionsDelayed() {
@@ -1058,7 +1059,7 @@
         btn.className = 'shrink-0 px-2.5 py-2 rounded-xl bg-[#EBF0F7] hover:bg-[#DCE5F2] border border-[#C3D1E6] text-[#5D708A] text-xs font-bold transition active:scale-95';
       }
     }
-    
+
     let keypadBuffer = '';
     function syncAmountFromKeypad(valStr) {
       keypadBuffer = String(valStr || '').replace(/^0+(?=\d)/, '');
@@ -1924,7 +1925,7 @@
       if (!grid || !label) return;
 
       const year = inlineCalViewDate.getFullYear();
-      const month = inlineCalViewDate.getMonth(); // 0-based
+      const month = inlineCalViewDate.getMonth();
       label.textContent = `${year}年${month + 1}月`;
 
       const firstDay = new Date(year, month, 1).getDay();
@@ -1933,13 +1934,11 @@
 
       const cells = [];
 
-      // 上月補齊
       for (let i = firstDay - 1; i >= 0; i--) {
         const dayNum = prevMonthDays - i;
         cells.push(`<div class="py-1 text-[11px] text-[#C7B9B2] select-none">${dayNum}</div>`);
       }
 
-      // 當月日期
       for (let d = 1; d <= daysInMonth; d++) {
         const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
         const isSelected = iso === selectedDateStr;
@@ -1953,7 +1952,6 @@
         `);
       }
 
-      // 下月補齊到完整列
       const remainder = cells.length % 7;
       if (remainder !== 0) {
         for (let n = 1; n <= 7 - remainder; n++) {
@@ -2007,6 +2005,8 @@
         editIdEl.value = target.id;
         dateEl.value = target.date;
         if (dateVisEl) dateVisEl.value = target.date;
+        const parts = parseDateParts(target.date);
+        if (parts) inlineCalViewDate = new Date(parts.y, parts.mo - 1, 1);
         renderInlineCalendar(target.date);
         updateQuickDateLabel(target.date);
         if (storeEl) storeEl.value = target.store || '';
@@ -2027,6 +2027,7 @@
         editIdEl.value = '';
         dateEl.value = todayStr;
         if (dateVisEl) dateVisEl.value = todayStr;
+        inlineCalViewDate = new Date();
         renderInlineCalendar(todayStr);
         updateQuickDateLabel(todayStr);
         if (storeEl) storeEl.value = '';
@@ -2086,7 +2087,7 @@
       const walletId = document.getElementById('entryWalletId').value || (appData.wallets[0] && appData.wallets[0].id);
       const date = document.getElementById('entryDate').value || formatLocalDate(new Date());
       const amount = Number(document.getElementById('entryAmount').value) || 0;
-      const note = document.getElementById('entryNote').value.trim();
+      const note = document.getElementById('entryNote')?.value.trim() || '';
 
       if (type === 'transfer') {
         const fromId = document.getElementById('transferFromId').value;
@@ -2117,7 +2118,7 @@
       }
 
       const category = document.getElementById('entryCategory').value || (appData.categories[type]?.[0]?.name || '其他');
-      const store = type === 'expense' ? document.getElementById('entryStore').value.trim() : '';
+      const store = type === 'expense' ? (document.getElementById('entryStore')?.value.trim() || '') : '';
       const productList = type === 'expense' ? [...currentProductList] : [];
 
       if (id) {
