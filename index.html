@@ -330,7 +330,7 @@
           <input type="date" id="entryDateVisible" onchange="syncDateFromVisible(this.value)" class="hidden" />
         </div>
 
-        <!-- 店家 + 商品明細 -->
+        <!-- 店家 + 商品明細（歷史紀錄往上彈出，不被鍵盤遮擋） -->
         <div id="expenseStoreGroup" class="relative flex gap-2 items-center">
           <input
             type="text"
@@ -338,21 +338,21 @@
             placeholder="店家"
             autocomplete="off"
             oninput="handleStoreInput()"
-            onfocus="handleStoreInput()"
+            onfocus="hideKeypadPanel(); handleStoreInput()"
             onblur="hideStoreSuggestionsDelayed()"
             class="kawaii-input flex-1 text-xs font-medium px-3 py-2 rounded-xl"
           />
           <button
             type="button"
             id="btnOpenProductsModal"
-            onclick="openProductsModal()"
+            onclick="hideKeypadPanel(); openProductsModal()"
             class="shrink-0 px-2.5 py-2 rounded-xl bg-[#EBF0F7] border border-[#C3D1E6] text-[#5D708A] text-xs font-bold"
           >
             ＋ 明細
           </button>
           <div
             id="storeSuggestionsBox"
-            class="hidden absolute left-0 right-24 top-full mt-1 bg-[#FFFDFB] border border-[#E2D5CE] rounded-xl shadow-lg z-20 max-h-36 overflow-y-auto divide-y divide-[#F2EAE4]"
+            class="hidden absolute left-0 right-24 bottom-full mb-1 bg-[#FFFDFB] border border-[#E2D5CE] rounded-xl shadow-lg z-30 max-h-36 overflow-y-auto divide-y divide-[#F2EAE4]"
           ></div>
         </div>
 
@@ -363,27 +363,32 @@
             id="entryNote"
             placeholder="備註"
             autocomplete="off"
+            onfocus="hideKeypadPanel()"
             class="kawaii-input w-full text-xs font-medium px-3 py-2 rounded-xl"
           />
         </div>
       </div>
 
-      <!-- 3. 底部：錢包金額列 + 數字鍵盤 -->
+      <!-- 3. 底部：錢包金額列 + 可收合數字鍵盤 -->
       <div class="bg-[#EBF0F7] border-t border-[#D4DFED] p-3 space-y-2 shrink-0">
-        <div class="flex items-center justify-between gap-3 bg-white px-3.5 py-2.5 rounded-2xl border border-[#D4DFED]">
+        <div class="flex items-center justify-between gap-2 bg-white px-3 py-2 rounded-2xl border border-[#D4DFED]">
           <button type="button" id="quickWalletBtn" onclick="openWalletPickerInModal()" class="shrink-0 text-xs font-bold text-[#5D708A] bg-[#EBF0F7] px-3 py-1.5 rounded-full">
             錢包
           </button>
           <div class="flex items-center justify-end gap-1 flex-1 min-w-0">
             <span class="text-xs font-bold text-[#8C9BB0]">NT$</span>
             <input type="text" id="keypadAmountInput" inputmode="decimal" placeholder="0"
+              onfocus="showKeypadPanel()"
               oninput="syncAmountFromKeypad(this.value)"
               class="w-full text-right text-xl font-bold text-[#5D708A] bg-transparent focus:outline-none" />
             <span id="keypadAmountDisplay" class="hidden">0</span>
           </div>
+          <button type="button" id="btnToggleKeypad" onclick="toggleKeypadPanel()" class="shrink-0 text-xs font-bold text-[#5D708A] bg-[#FAF5F0] border border-[#E2D5CE] px-2.5 py-1.5 rounded-xl">
+            鍵盤
+          </button>
         </div>
 
-        <div class="grid grid-cols-3 gap-1.5">
+        <div id="keypadPanel" class="hidden grid grid-cols-3 gap-1.5">
           <button type="button" onclick="keypadPress('7')" class="keypad-btn">7</button>
           <button type="button" onclick="keypadPress('8')" class="keypad-btn">8</button>
           <button type="button" onclick="keypadPress('9')" class="keypad-btn">9</button>
@@ -995,6 +1000,29 @@
       return [];
     }
 
+    // --- 數字鍵盤收合控制 ---
+    function setKeypadVisible(visible) {
+      const panel = document.getElementById('keypadPanel');
+      const btn = document.getElementById('btnToggleKeypad');
+      if (!panel) return;
+      panel.classList.toggle('hidden', !visible);
+      if (btn) btn.textContent = visible ? '收合' : '鍵盤';
+    }
+
+    function showKeypadPanel() {
+      setKeypadVisible(true);
+    }
+
+    function hideKeypadPanel() {
+      setKeypadVisible(false);
+    }
+
+    function toggleKeypadPanel() {
+      const panel = document.getElementById('keypadPanel');
+      if (!panel) return;
+      setKeypadVisible(panel.classList.contains('hidden'));
+    }
+
     // --- 店家歷史紀錄即時搜尋 ---
     function getUniqueStoreHistory() {
       const seen = new Set();
@@ -1012,6 +1040,7 @@
     }
 
     function handleStoreInput() {
+      hideKeypadPanel();
       const inputEl = document.getElementById('entryStore');
       const boxEl = document.getElementById('storeSuggestionsBox');
       if (!inputEl || !boxEl) return;
@@ -1843,6 +1872,7 @@
     }
 
     function openWalletPickerInModal() {
+      hideKeypadPanel();
       const currentId = document.getElementById('entryWalletId').value;
       const listEl = document.getElementById('walletPickerList');
       listEl.innerHTML = appData.wallets.map(w => {
@@ -2065,12 +2095,14 @@
         populateEntryLedgers(appData.activeLedgerId);
       }
 
+      setKeypadVisible(false);
       populateTransferWallets();
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     }
 
     function closeEntryModal() {
+      setKeypadVisible(false);
       const modal = document.getElementById('entryModal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
