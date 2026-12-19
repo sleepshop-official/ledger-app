@@ -1064,7 +1064,8 @@
         btn.className = 'shrink-0 px-2.5 py-2 rounded-xl bg-[#EBF0F7] hover:bg-[#DCE5F2] border border-[#C3D1E6] text-[#5D708A] text-xs font-bold transition active:scale-95';
       }
     }
-
+    
+    let keypadBuffer = '';
     function syncAmountFromKeypad(valStr) {
       keypadBuffer = String(valStr || '').replace(/^0+(?=\d)/, '');
       const displayEl = document.getElementById('keypadAmountDisplay');
@@ -2310,16 +2311,6 @@
     }
 
     // --- 鍵盤與快捷操作 ---
-    let keypadBuffer = '';
-
-    function syncAmountFromKeypad(valStr) {
-      keypadBuffer = String(valStr || '').replace(/^0+(?=\d)/, '');
-      const displayEl = document.getElementById('keypadAmountDisplay');
-      const amountInput = document.getElementById('entryAmount');
-      if (displayEl) displayEl.textContent = keypadBuffer || '0';
-      if (amountInput) amountInput.value = keypadBuffer ? Number(keypadBuffer) : '';
-    }
-
     function keypadPress(ch) {
       if (ch === '.' && keypadBuffer.includes('.')) return;
       syncAmountFromKeypad((keypadBuffer || '') + ch);
