@@ -1852,27 +1852,41 @@
     function renderEntryWalletChips(selectedWalletId = null) {
       const container = document.getElementById('entryWalletChips');
       const hiddenInput = document.getElementById('entryWalletId');
-
-      const lastEntry = appData.entries[appData.entries.length - 1];
-      const fallbackWalletId = (lastEntry && appData.wallets.some(w => w.id === lastEntry.walletId))
+      const quickBtn = document.getElementById('quickWalletBtn');
+    
+      const wallets = (typeof appData !== 'undefined' && Array.isArray(appData.wallets))
+        ? appData.wallets
+        : (typeof state !== 'undefined' && Array.isArray(state.wallets) ? state.wallets : []);
+      const entries = (typeof appData !== 'undefined' && Array.isArray(appData.entries))
+        ? appData.entries
+        : [];
+    
+      const lastEntry = entries[entries.length - 1];
+      const fallbackWalletId = (lastEntry && wallets.some(w => w.id === lastEntry.walletId))
         ? lastEntry.walletId
-        : (appData.wallets[0] ? appData.wallets[0].id : '');
-      const activeId = selectedWalletId && appData.wallets.some(w => w.id === selectedWalletId)
+        : (wallets[0] ? wallets[0].id : '');
+    
+      const activeId = (selectedWalletId && wallets.some(w => w.id === selectedWalletId))
         ? selectedWalletId
         : fallbackWalletId;
-      hiddenInput.value = activeId;
-
-      container.innerHTML = appData.wallets.map(w => {
+    
+      if (hiddenInput) hiddenInput.value = activeId;
+    
+      const chosen = wallets.find(w => String(w.id) === String(activeId)) || wallets[0] || null;
+      if (quickBtn) {
+        quickBtn.textContent = chosen ? `${chosen.name}(${chosen.currency || 'TWD'})` : '無錢包';
+      }
+    
+      if (!container) return;
+    
+      container.innerHTML = wallets.map(w => {
         const isSelected = w.id === activeId;
         return `
-          <button type="button" onclick="selectEntryWallet('${w.id}')" class="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1.5 rounded-full border transition ${
+          <button type="button" onclick="selectEntryWallet('${w.id}')" class="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1.5 rounded-full border ${
             isSelected
               ? 'bg-[#EBF0F7] border-[#9FB6D4] text-[#5D708A]'
               : 'bg-[#FAF5F0] border-[#E2D5CE] text-[#9A857D] hover:bg-white'
-          }">
-            <span class="w-4 h-4 inline-block">${getWalletIconSvg(w.iconKey)}</span>
-            <span>${escapeHtml(w.name)}</span>
-          </button>
+          }">${w.name}</button>
         `;
       }).join('');
     }
